@@ -1,33 +1,30 @@
 {
   "status": "success",
   "schema_version": 2,
-  "scan_id": "ad8b9e481bc646eab445b1fa2269d25d",
-  "generated_at": "2026-12-08T05:46:59+07:00",
-  "timestamp": "2026-12-08 05:46:59",
-  "data_date": "2026-12-08",
+  "scan_id": "28eebbc6cca14ebfbd737089d930bb23",
+  "generated_at": "2026-12-09T04:21:59+07:00",
+  "timestamp": "2026-12-09 04:21:59",
+  "data_date": "2026-12-09",
   "total_scanned": 567,
   "macro_eval": {
     "status": "success",
-    "mode": "BLOCK",
-    "mode_badge": "\ud83d\udd34 MODE BLOCK (Pasar High Risk / Downtrend)",
-    "macro_score": -2.0,
-    "prob_threshold": 0.85,
-    "stop_loss_pct": 0.01,
+    "mode": "NORMAL",
+    "mode_badge": "\ud83d\udfe2 MODE NORMAL (Pasar Kondusif)",
+    "macro_score": 2.0,
+    "prob_threshold": 0.7,
+    "stop_loss_pct": 0.015,
     "details": [
-      "\u2022 USD/IDR: Rp 18,324 (+1.69% Melemah) \u26a0\ufe0f",
-      "\u2022 Bursa Asia (Nikkei/HSI/STI): Rata-rata -1.33% \u26a0\ufe0f",
-      "\u2022 Bursa Wall St (S&P500/NASDAQ): Rata-rata -1.26% \u26a0\ufe0f",
-      "\u2022 Teknikal IHSG: 5410.7 > SMA20 5274.4 (Uptrend) \u2705",
+      "\u2022 USD/IDR: Rp 18,311 (-0.37% Menguat) \u2705",
+      "\u2022 Bursa Asia (Nikkei/HSI/STI): Rata-rata -0.50% \u26a0\ufe0f",
+      "\u2022 Bursa Wall St (S&P500/NASDAQ): Rata-rata +0.66% \u2705",
+      "\u2022 Teknikal IHSG: 5358.0 > SMA20 5288.6 (Uptrend) \u2705",
       "\u2022 Sentimen Berita Makro: NETRAL (0.0) \u2796",
-      "\u2022 Komoditas: \u26a0\ufe0f Batubara (Coal Proxy): -2.0% (Mild Correction Drag)",
-      "\u2022 Komoditas: \ud83d\udd34 Minyak Nabati / CPO (CBOT Soyoil): -3.3% (Sharp Correction Warning)",
-      "\u2022 Komoditas: \u26a0\ufe0f Minyak Mentah (WTI / Brent): -2.4% (Mild Correction Drag)",
-      "\u2022 Sektor Terkuat (Inflow): Teknologi, Konsumer Primer, Finansial \u26a1"
+      "\u2022 Sektor Terkuat (Inflow): Energi, Finansial, Bahan Baku \u26a1"
     ],
     "news_sentiment": {
-      "score": -0.05,
+      "score": 0.04,
       "label": "NETRAL",
-      "reason": "Analisis sentimen AI dari 7 berita makroekonomi (Menguat (+1.3), Tekanan (-1.2)).",
+      "reason": "Analisis sentimen AI dari 7 berita makroekonomi (Tekanan (-1.2), Naik (+1.0), Menguat (+1.3)).",
       "headlines": [
         {
           "title": "Pemerintah dan BI Perkuat Stabilisasi Rupiah di Tengah Tekanan Ekonomi Global - beritanasionalupdate.com",
@@ -36,53 +33,54 @@
           "score": -0.343
         },
         {
-          "title": "Destry Buka-bukaan Soal Rupiah hingga Besarnya Peluang Ekonomi RI - CNBC Indonesia",
-          "source": "CNBC Indonesia",
+          "title": "Lapor ke Presiden, Bos BI Ungkap Pemicu Melemahnya Nilai Tukar Rupiah Terhadap Dolar AS - Pasardana",
+          "source": "Pasardana",
           "sentiment": "NETRAL \u2796",
           "score": 0.0
         },
         {
-          "title": "IHSG Dibayangi Keputusan The Fed, Investor Perlu Waspadai Tekanan Rupiah - kontan.co.id",
+          "title": "Gubernur BI: Fundamental Ekonomi RI Masih Baik Untuk Menopang Pelemahan Rupiah - kontan.co.id",
           "source": "kontan.co.id",
-          "sentiment": "NEGATIF \u26a0\ufe0f",
-          "score": -0.343
-        },
-        {
-          "title": "Prabowo: Warga sudah susah ekonomi, rentan dibungkam - BBC",
-          "source": "BBC",
           "sentiment": "NETRAL \u2796",
           "score": 0.0
         },
         {
-          "title": "Gubernur BI Klaim Rupiah Undervalued: Di Bawah Nilai Fundamental - Bloomberg Technoz",
-          "source": "Bloomberg Technoz",
+          "title": "BI-Rate Naik Jadi 6 Persen, Ekonom UGM Nilai Langkah Jaga Rupiah dan Kendalikan Inflasi - Universitas Gadjah Mada",
+          "source": "Universitas Gadjah Mada",
+          "sentiment": "POSITIF \u2705",
+          "score": 0.286
+        },
+        {
+          "title": "Prabowo Tanya BI Biang Kerok Rupiah Tembus Rp18.400 per Dolar AS - CNN Indonesia",
+          "source": "CNN Indonesia",
           "sentiment": "NETRAL \u2796",
           "score": 0.0
         }
       ],
       "highlights": [
         "Menguat (+1.3)",
+        "Naik (+1.0)",
         "Tekanan (-1.2)"
       ]
     },
     "sector_rotation": {
       "leading_sectors": [
-        "Teknologi",
-        "Konsumer Primer",
-        "Finansial"
+        "Energi",
+        "Finansial",
+        "Bahan Baku"
       ],
       "sector_rankings": {
-        "Teknologi": 3.85,
-        "Konsumer Primer": 0.35,
-        "Finansial": -0.41,
-        "Energi": -1.15,
-        "Perindustrian": -1.32,
-        "Bahan Baku": -1.46,
-        "Transportasi & Logistik": -1.88,
-        "Kesehatan": -2.52,
-        "Infrastruktur": -3.7,
-        "Konsumer Non-Primer": -4.24,
-        "Properti & Real Estate": -10.53
+        "Energi": NaN,
+        "Finansial": NaN,
+        "Bahan Baku": NaN,
+        "Infrastruktur": NaN,
+        "Konsumer Primer": NaN,
+        "Konsumer Non-Primer": NaN,
+        "Kesehatan": NaN,
+        "Teknologi": NaN,
+        "Properti & Real Estate": NaN,
+        "Perindustrian": NaN,
+        "Transportasi & Logistik": NaN
       }
     },
     "commodity_cues": {
@@ -90,33 +88,33 @@
       "cues": {
         "COAL": {
           "name": "Batubara (Coal Proxy)",
-          "avg_return_pct": -2.01,
-          "status": "BEARISH_DRAG",
-          "booster": -1.5
+          "avg_return_pct": -0.13,
+          "status": "NEUTRAL",
+          "booster": 0.0
         },
         "NICKEL_COPPER": {
           "name": "Nikel & Tembaga (Metals)",
-          "avg_return_pct": 0.84,
+          "avg_return_pct": 0.22,
           "status": "NEUTRAL",
           "booster": 0.0
         },
         "CPO": {
           "name": "Minyak Nabati / CPO (CBOT Soyoil)",
-          "avg_return_pct": -3.29,
-          "status": "BEARISH_DRAG",
-          "booster": -3.0
+          "avg_return_pct": 1.06,
+          "status": "NEUTRAL",
+          "booster": 0.0
         },
         "GOLD": {
           "name": "Emas Dunia (COMEX Gold)",
-          "avg_return_pct": 0.59,
+          "avg_return_pct": -0.03,
           "status": "NEUTRAL",
           "booster": 0.0
         },
         "OIL": {
           "name": "Minyak Mentah (WTI / Brent)",
-          "avg_return_pct": -2.35,
-          "status": "BEARISH_DRAG",
-          "booster": -1.5
+          "avg_return_pct": 0.86,
+          "status": "NEUTRAL",
+          "booster": 0.0
         }
       },
       "sector_boosters": {
@@ -125,14 +123,14 @@
         "Konsumer Primer": 0.0
       },
       "stock_modifiers": {
-        "ADRO": -1.5,
-        "PTBA": -1.5,
-        "ITMG": -1.5,
-        "BUMI": -1.5,
-        "INDY": -1.5,
-        "DOID": -1.5,
-        "BYAN": -1.5,
-        "MBMA": -1.5,
+        "ADRO": 0.0,
+        "PTBA": 0.0,
+        "ITMG": 0.0,
+        "BUMI": 0.0,
+        "INDY": 0.0,
+        "DOID": 0.0,
+        "BYAN": 0.0,
+        "MBMA": 0.0,
         "INCO": 0.0,
         "ANTM": 0.0,
         "MDKA": 0.0,
@@ -140,30 +138,30 @@
         "NCKL": 0.0,
         "TINS": 0.0,
         "AMMN": 0.0,
-        "AALI": -3.0,
-        "TAPG": -3.0,
-        "LSIP": -3.0,
-        "DSNG": -3.0,
-        "SIMP": -3.0,
-        "BWPT": -3.0,
+        "AALI": 0.0,
+        "TAPG": 0.0,
+        "LSIP": 0.0,
+        "DSNG": 0.0,
+        "SIMP": 0.0,
+        "BWPT": 0.0,
         "PSAB": 0.0,
         "ARCI": 0.0,
-        "MEDC": -1.5,
-        "ELSA": -1.5,
-        "AKRA": -1.5,
-        "PGAS": -1.5,
-        "ENRG": -1.5
+        "MEDC": 0.0,
+        "ELSA": 0.0,
+        "AKRA": 0.0,
+        "PGAS": 0.0,
+        "ENRG": 0.0
       },
       "summary_badges": [
-        "\u26a0\ufe0f Batubara (Coal Proxy): -2.0% (Mild Correction Drag)",
-        "\u2796 Nikel & Tembaga (Metals): +0.8% (Neutral)",
-        "\ud83d\udd34 Minyak Nabati / CPO (CBOT Soyoil): -3.3% (Sharp Correction Warning)",
-        "\u2796 Emas Dunia (COMEX Gold): +0.6% (Neutral)",
-        "\u26a0\ufe0f Minyak Mentah (WTI / Brent): -2.4% (Mild Correction Drag)"
+        "\u2796 Batubara (Coal Proxy): -0.1% (Neutral)",
+        "\u2796 Nikel & Tembaga (Metals): +0.2% (Neutral)",
+        "\u2796 Minyak Nabati / CPO (CBOT Soyoil): +1.1% (Neutral)",
+        "\u2796 Emas Dunia (COMEX Gold): -0.0% (Neutral)",
+        "\u2796 Minyak Mentah (WTI / Brent): +0.9% (Neutral)"
       ]
     }
   },
-  "macro_mode": "BLOCK",
+  "macro_mode": "NORMAL",
   "data": [
     {
       "ticker": "MIRA.JK",
@@ -183,14 +181,14 @@
       "adx": 9.8,
       "rvol": 3.28,
       "risk_reward_ratio": 1.0,
-      "kelly_allocation": 12.5,
-      "reason": "[DEFENSIVE] IHSG Downtrend. High-conviction setup only. Volume Melonjak 3.3x (RVOL Breakout), Oversold (Koreksi Sehat)",
+      "kelly_allocation": 25.0,
+      "reason": "Volume Melonjak 3.3x (RVOL Breakout), Oversold (Koreksi Sehat)",
       "conformal_verdict": "CONFIDENT_BUY",
       "conformal_lower": 68.3,
       "conformal_upper": 96.3,
       "conformal_multiplier": 1.0,
       "conformal_reason": "Sinyal Valid Terverifikasi Conformal (Interval 90%: [68.3%, 96.3%], Batas Bawah > 50%)",
-      "adjusted_kelly_allocation": 12.5,
+      "adjusted_kelly_allocation": 25.0,
       "sentiment_status": "NETRAL",
       "sentiment_impact": "NETRAL",
       "sentiment_reason": "Tidak ada berita baru (Netral)",
@@ -216,14 +214,14 @@
       "adx": 21.5,
       "rvol": 2.05,
       "risk_reward_ratio": 2.33,
-      "kelly_allocation": 12.5,
-      "reason": "[DEFENSIVE] IHSG Downtrend. High-conviction setup only. Volume Melonjak 2.0x (RVOL Breakout), Oversold (Koreksi Sehat)",
+      "kelly_allocation": 25.0,
+      "reason": "Volume Melonjak 2.0x (RVOL Breakout), Oversold (Koreksi Sehat)",
       "conformal_verdict": "CONFIDENT_BUY",
       "conformal_lower": 66.9,
       "conformal_upper": 94.9,
       "conformal_multiplier": 1.0,
       "conformal_reason": "Sinyal Valid Terverifikasi Conformal (Interval 90%: [66.9%, 94.9%], Batas Bawah > 50%)",
-      "adjusted_kelly_allocation": 12.5,
+      "adjusted_kelly_allocation": 25.0,
       "sentiment_status": "NETRAL",
       "sentiment_impact": "NETRAL",
       "sentiment_reason": "Tidak ada berita baru (Netral)",
@@ -232,31 +230,31 @@
       "rotation_penalty": 0.0
     },
     {
-      "ticker": "AIMS.JK",
+      "ticker": "MMIX.JK",
       "sector": "Lainnya",
       "is_leading_sector": false,
       "is_high_conviction": true,
       "probability_raw": 80.6,
       "probability": 80.6,
       "signal": 1,
-      "close_price": 515.0,
-      "target_price": 541.0,
-      "stop_loss": 505.0,
-      "rsi": 35.0,
+      "close_price": 222.0,
+      "target_price": 233.0,
+      "stop_loss": 218.0,
+      "rsi": 18.1,
       "rsi_signal": "Oversold",
-      "macd_signal": "Bearish",
+      "macd_signal": "Bullish",
       "trend": "Downtrend",
-      "adx": 33.1,
-      "rvol": 1.14,
-      "risk_reward_ratio": 2.6,
-      "kelly_allocation": 12.5,
-      "reason": "[DEFENSIVE] IHSG Downtrend. High-conviction setup only. Money Flow Oversold, Tren Kuat (ADX 33), Oversold (Koreksi Sehat)",
+      "adx": 53.6,
+      "rvol": 0.9,
+      "risk_reward_ratio": 2.75,
+      "kelly_allocation": 25.0,
+      "reason": "Tren Kuat (ADX 54), Sangat Oversold (Obral Murah), MACD Menguat (Bullish)",
       "conformal_verdict": "CONFIDENT_BUY",
       "conformal_lower": 66.6,
       "conformal_upper": 94.6,
       "conformal_multiplier": 1.0,
       "conformal_reason": "Sinyal Valid Terverifikasi Conformal (Interval 90%: [66.6%, 94.6%], Batas Bawah > 50%)",
-      "adjusted_kelly_allocation": 12.5,
+      "adjusted_kelly_allocation": 25.0,
       "sentiment_status": "NETRAL",
       "sentiment_impact": "NETRAL",
       "sentiment_reason": "Tidak ada berita baru (Netral)",
