@@ -21,7 +21,7 @@
             --c-ink: #404040;
             --c-body: #404040;
             --c-muted: #595959;
-            --c-light-muted: #8C8C8C;
+            --c-light-muted: #6E6E6E;
             --c-border: #EBEBEB;
             --c-border-dark: #404040;
             --c-border-terminal: #2A2A2A;
@@ -32,9 +32,9 @@
             --c-blue-hover: #004099;
             --c-blue-active: #003073;
             --c-accent: #0051C3;
-            --c-red: #DE5052;
-            --c-green: #1B8A5A;
-            --c-sell: #DE5052;
+            --c-red: #C23638;
+            --c-green: #146B45;
+            --c-sell: #C23638;
             --c-live: #0051C3;
 
             /* Typography */
@@ -65,13 +65,29 @@
             box-sizing: border-box;
         }
 
-        /* Scrollbar tetap visible (UX-01): indikator scroll jangan disembunyikan demi a11y. */
+        a[href],
+        button:not(:disabled),
+        summary,
+        select:not(:disabled),
+        label[for] {
+            cursor: pointer;
+        }
+
+        :disabled {
+            cursor: not-allowed;
+        }
+
+        /* Scrollbar native disembunyikan di landing karena digantikan oleh .page-spine biru */
         html {
             scroll-padding-top: 80px;
             background: var(--c-bg);
             color: var(--c-ink);
-            scrollbar-width: thin;
-            scrollbar-color: #C9C9C9 transparent;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        html::-webkit-scrollbar {
+            display: none;
         }
 
         .section,
@@ -382,8 +398,6 @@
             height: 8px;
             background: var(--c-blue);
             border-radius: 50%;
-            box-shadow: 0 0 0 0 rgba(0, 81, 195, 0.7);
-            animation: live-pulse-anim 1.8s infinite;
         }
 
         .spine-status-text {
@@ -757,7 +771,7 @@
             gap: 28px;
             font-weight: 500;
             margin-left: auto;
-            margin-right: 0;
+            margin-right: 28px;
         }
 
         .nav-link {
@@ -878,48 +892,15 @@
             text-align: center;
         }
 
-        /* 🟢 Modern Helin Pill Badge (Centered) */
-        .hero-live-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: #FFFFFF;
-            border: 1px solid var(--c-border);
-            padding: 7px 18px;
-            border-radius: var(--radius-pill);
-            font-family: var(--font-sans);
-            font-size: 13px;
-            font-weight: 500;
-            letter-spacing: -0.01em;
-            color: var(--c-ink);
-            margin-bottom: 34px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .live-pulse-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--c-blue);
-            box-shadow: 0 0 0 0 rgba(0, 81, 195, 0.7);
-            animation: live-pulse-anim 1.8s infinite;
-        }
-
-        @keyframes live-pulse-anim {
-            0% {
-                transform: scale(0.95);
-                box-shadow: 0 0 0 0 rgba(0, 81, 195, 0.7);
-            }
-
-            70% {
-                transform: scale(1);
-                box-shadow: 0 0 0 7px rgba(0, 81, 195, 0);
-            }
-
-            100% {
-                transform: scale(0.95);
-                box-shadow: 0 0 0 0 rgba(0, 81, 195, 0);
-            }
+        /* Editorial Dateline (plain typographic kicker, no pill/dot) */
+        .hero-dateline {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--c-muted);
+            margin-bottom: 28px;
         }
 
         /* Centered Monolithic Title Stack with Dashed Background Graphic */
@@ -1683,7 +1664,7 @@
         /* ── BLUEPRINT PIPELINE (3-COLUMN INTERCONNECTED TRACK) ── */
         .pipeline-track {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: 1fr 1fr 1.18fr;
             gap: 1px;
             background: var(--c-border);
             border: 1px solid var(--c-border);
@@ -1701,6 +1682,11 @@
             gap: 14px;
             position: relative;
             transition: background-color 0.3s ease;
+        }
+
+        .pipeline-cell--output {
+            background: #FAFAFA;
+            border-top: 2px solid var(--c-blue);
         }
 
         .pipeline-cell:hover {
@@ -2270,19 +2256,10 @@
             .hero {
                 padding: 40px 16px 48px;
             }
-            .hero-live-badge {
-                font-size: 11px;
-                padding: 6px 14px;
-                margin-bottom: 20px;
-                max-width: 100%;
+            .hero-dateline {
+                font-size: 10px;
+                margin-bottom: 18px;
                 text-align: center;
-                line-height: 1.35;
-                gap: 8px;
-            }
-            .live-pulse-dot {
-                width: 8px;
-                height: 8px;
-                flex-shrink: 0;
             }
             .hero-title-wrap {
                 margin-bottom: 20px;

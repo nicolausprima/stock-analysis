@@ -24,7 +24,7 @@
     --c-blue:           #0051C3; /* Cobalt blue primary action */
     --c-blue-hover:     #004099;
     --c-blue-active:    #003073;
-    --c-red:            #DE5052; /* Status indicators, alerts, stop loss */
+    --c-red:            #C23638; /* Darkened to WCAG AA (5.4:1 on white) — status indicators, alerts, stop loss */
     --c-red-lt:         #FAF0F1; /* Soft light red background for badges */
     --c-green:          #146B45; /* Darkened to AA (6.5:1 white-on-green) — positive/buy semantics (dc-pval.green, rsi-fill.green, sig-dot.green, rpill-lbl.green, chip.green, src-scan) */
     --c-green-real:     #146B45; /* Alias of --c-green */
@@ -73,6 +73,18 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for] {
+    cursor: pointer;
+}
+
+:disabled {
+    cursor: not-allowed;
 }
 
 html {
@@ -223,38 +235,15 @@ strong {
     z-index: 1;
 }
 
-/* Index .hero-live-badge pill */
+/* Editorial kicker above headline (flat typographic dateline, no pill/dot) */
 .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: #FFFFFF;
-    border: 1px solid var(--c-border);
-    padding: 7px 18px;
-    border-radius: var(--radius-pill);
-    font-family: var(--font-primary);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    color: var(--c-charcoal);
-    margin-bottom: 30px;
-    box-shadow: var(--shadow-raised);
-}
-
-/* Index .live-pulse-dot */
-.pulse-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: var(--c-blue);
-    box-shadow: 0 0 0 0 rgba(0, 81, 195, 0.7);
-    animation: pulse 1.8s infinite;
-}
-
-@keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(0, 81, 195, 0.7); }
-    70% { box-shadow: 0 0 0 7px rgba(0, 81, 195, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(0, 81, 195, 0); }
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-medium-gray);
+    margin-bottom: 18px;
 }
 
 /* Index .hero-title-primary */
@@ -492,7 +481,7 @@ strong {
 /* Index .pipeline-track: 1px gap grid with hairline dividers */
 .feat-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: 0.9fr 0.9fr 0.9fr 1.3fr;
     gap: 1px;
     background-color: var(--c-border);
     border: 1px solid var(--c-border);
@@ -508,6 +497,11 @@ strong {
     box-shadow: none;
     padding: var(--sp-8) var(--sp-7);
     transition: background-color 0.25s ease;
+}
+
+.feat-card--primary {
+    background-color: var(--c-bg);
+    border-top: 2px solid var(--c-blue);
 }
 
 .feat-card:hover {

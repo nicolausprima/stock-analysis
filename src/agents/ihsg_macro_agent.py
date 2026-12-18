@@ -1,4 +1,5 @@
 import logging
+import math
 from typing import Any
 
 import pandas as pd
@@ -51,11 +52,14 @@ class IHSGMacroAgent:
                 try:
                     df = download_with_timeout(anchor, period="5d", progress=False)
                     if not df.empty and len(df) >= 2:
-                        close_col = df['Close'].iloc[:, 0] if isinstance(df.columns, pd.MultiIndex) else df['Close']
-                        p_now = float(close_col.iloc[-1])
-                        p_prev = float(close_col.iloc[0])
-                        ret_5d = ((p_now - p_prev) / p_prev) * 100
-                        sector_scores[sector] = round(ret_5d, 2)
+                        close_col = (df['Close'].iloc[:, 0] if isinstance(df.columns, pd.MultiIndex) else df['Close']).dropna()
+                        if len(close_col) >= 2:
+                            p_now = float(close_col.iloc[-1])
+                            p_prev = float(close_col.iloc[0])
+                            ret_5d = ((p_now - p_prev) / p_prev) * 100 if p_prev > 0 else 0.0
+                            sector_scores[sector] = round(ret_5d, 2) if math.isfinite(ret_5d) else 0.0
+                        else:
+                            sector_scores[sector] = 0.0
                     else:
                         sector_scores[sector] = 0.0
                 except Exception:

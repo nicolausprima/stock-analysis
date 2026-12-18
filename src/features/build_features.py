@@ -11,16 +11,14 @@ from dashboard.backend.yf_client import download_with_timeout
 sys.path.append(str(Path(__file__).resolve().parent.parent.parent))
 
 from src.config import PRICE_DATA_DIR, PROCESSED_DATA_DIR, PROFIT_THRESHOLD, TICKERS
-from src.features.labels import add_open_to_close_label
+from src.features.cross_sectional import add_cross_sectional_features
+from src.features.labels import add_triple_barrier_label
 from src.features.technical_indicators import add_technical_indicators, drop_warmup_rows
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
-# Label contract (AI-02/AI-03): next-session open-to-close, threshold +3%.
-# label(date t) = (Open[t+1] ... Close[t+1]) known only AFTER t+1 close.
-# Serving horizon must match: "buy at next open, TP +3% intraday".
-TARGET_FORMULA = "(Next_Close - Next_Open) / Next_Open >= 0.03"
-TARGET_HORIZON = "next-session open-to-close (intraday, 1 bar)"
+TARGET_FORMULA = "Triple-Barrier: TP +3.0% before SL -1.5% within 5 bars (entry Open[t+1])"
+TARGET_HORIZON = "triple-barrier 5 trading days"
 FUTURE_COLS = ['Next_Day_Open', 'Next_Day_Close', 'Next_Day_Return']
 
 
@@ -60,10 +58,8 @@ def build_features_for_ticker(ticker: str, ihsg_returns: pd.DataFrame) -> pd.Dat
     else:
         df['IHSG_Return'] = 0.0
 
-    # 5. Target Label day-trading (S-4): helper label tunggal, sama dgn notebook
-    # sel4. Open[t+1]->Close[t+1] >= threshold; baris akhir tanpa masa depan
-    # di-drop (bukan label 0) di dalam helper.
-    df = add_open_to_close_label(df, threshold=PROFIT_THRESHOLD)
+    # 5. Target Label: Triple-Barrier 5 hari (TP +3.0%, SL -1.5%)
+    df = add_triple_barrier_label(df, tp=PROFIT_THRESHOLD, sl=0.015, horizon=5)
 
     # 6. Ticker identitas
     df['Ticker'] = ticker
@@ -131,6 +127,7 @@ def main():
 
     final_df = pd.concat(all_features)
     final_df.sort_index(inplace=True)
+    final_df = add_cross_sectional_features(final_df)
 
     # AI-02: jangan simpan kolom future ke artefak.
     final_df.drop(columns=[c for c in FUTURE_COLS if c in final_df.columns], inplace=True)

@@ -1,5 +1,6 @@
 import asyncio
 import json
+import math
 import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -24,6 +25,17 @@ DISCLAIMER_F4 = (
 
 router = APIRouter()
 _executor = ThreadPoolExecutor(max_workers=2)
+
+def _sanitize_json(obj):
+    """Replace NaN/Inf floats with None so Starlette JSONResponse never fails."""
+    if isinstance(obj, float):
+        return obj if math.isfinite(obj) else None
+    if isinstance(obj, dict):
+        return {k: _sanitize_json(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_sanitize_json(v) for v in obj]
+    return obj
+
 
 @router.get("/recommendations")
 async def get_recommendations(request: Request, response: Response, force: bool = False):
@@ -56,7 +68,7 @@ async def get_recommendations(request: Request, response: Response, force: bool 
         snapshot = dict(snapshot)
         snapshot["data_age_hours"] = round(age_seconds / 3600, 2)
         response.headers["X-Data-Age"] = str(int(age_seconds))
-    return snapshot
+    return _sanitize_json(snapshot)
 
 
 async def _run_scan_guarded(worker=None):

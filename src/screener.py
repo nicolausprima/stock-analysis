@@ -154,9 +154,11 @@ def main():
         return
         
     from dashboard.backend.routes.features import generate_reason
+    from src.features.cross_sectional import add_cross_sectional_features
     from src.features.embedding import extract_chart_feature_embeddings
 
     combined_df = pd.concat(all_latest)
+    combined_df = add_cross_sectional_features(combined_df)
 
     # === PREPROCESSING (AI-01: parity ke skema train, embedding bukan Tick_) ===
     if hasattr(scaler, 'feature_names_in_'):

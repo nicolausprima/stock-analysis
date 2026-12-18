@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const shares = Math.floor(riskRp / (entry - sl) / 100) * 100;
         const lots = Math.floor(shares / 100);
         const cost = shares * entry;
-        out.textContent = `Risiko Rp${Math.round(riskRp).toLocaleString('id-ID')} → maks ${lots} lot (${shares.toLocaleString('id-ID')} lbr), estimasi dana Rp${Math.round(cost).toLocaleString('id-ID')}. Bukan saran beli/jual.`;
+        out.textContent = `Risiko Rp${Math.round(riskRp).toLocaleString('id-ID')}: maks ${lots} lot (${shares.toLocaleString('id-ID')} lbr), estimasi dana Rp${Math.round(cost).toLocaleString('id-ID')}. Bukan saran beli/jual.`;
     }
     function openSizingModal(s) {
         const modal = document.getElementById('sizing-modal');
@@ -179,11 +179,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const slEl = document.getElementById('sizing-sl');
         if (tickEl) tickEl.textContent = safeId(s.ticker);
         if (entryEl) {
-            entryEl.textContent = s.close_price > 0 ? idr(s.close_price) : '—';
+            entryEl.textContent = s.close_price > 0 ? idr(s.close_price) : '--';
             try { entryEl.dataset.value = String(s.close_price || 0); } catch (_) {}
         }
         if (slEl) {
-            slEl.textContent = s.stop_loss > 0 ? idr(s.stop_loss) : '—';
+            slEl.textContent = s.stop_loss > 0 ? idr(s.stop_loss) : '--';
             try { slEl.dataset.value = String(s.stop_loss || 0); } catch (_) {}
         }
         modal.classList.remove('hidden');
@@ -221,9 +221,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Salin watchlist: 'TICKER @ RpX (target RpY, SL RpZ)' + toast ---
     function copyWatchlist(s) {
         const tick = safeId(s.ticker);
-        const entry = s.close_price > 0 ? idr(s.close_price) : '—';
-        const tp = s.target_price > 0 ? idr(s.target_price) : '—';
-        const sl = s.stop_loss > 0 ? idr(s.stop_loss) : '—';
+        const entry = s.close_price > 0 ? idr(s.close_price) : '--';
+        const tp = s.target_price > 0 ? idr(s.target_price) : '--';
+        const sl = s.stop_loss > 0 ? idr(s.stop_loss) : '--';
         const text = `${tick} @ ${entry} (target ${tp}, SL ${sl})`;
         const done = () => showToast(`Watchlist tersalin: ${tick}`);
         try {
@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }).format(v);
     const fmtPrice = v => (v && v > 0)
         ? idr(v)
-        : '<span class="price-null">—</span>';
+        : '<span class="price-null">--</span>';
 
     const esc = v => String(v ?? '').replace(/[&<>"']/g, c => (
         { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
@@ -450,7 +450,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // (audit 2026-10-30, F-04).
             if (!data.data?.length) {
                 const reason = data.macro_mode === 'BLOCK'
-                    ? 'Macro filter aktif (pasar bearish) — sistem menahan sinyal beli.'
+                    ? 'Macro filter aktif (pasar bearish), sistem menahan sinyal beli.'
                     : 'Tidak ada sinyal beli yang lolos filter hari ini.';
                 showToast(`${reason} Ini bukan kegagalan sistem.`);
                 emptyState.classList.remove('hidden');
@@ -471,7 +471,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     tag.classList.toggle('hidden', !isSample);
                     if (isSample) {
                         const why = (data && data.fallback_reason) ? String(data.fallback_reason) : 'data-contoh';
-                        tag.textContent = `DATA CONTOH (${why}) — bukan hasil scan. Jalankan scan harian untuk data nyata.`;
+                        tag.textContent = `DATA CONTOH (${why}), bukan hasil scan. Jalankan scan harian untuk data nyata.`;
                         tag.setAttribute('role', 'status');
                     }
                 }
@@ -533,7 +533,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Skor ganda: selalu tampil dua span (bukan title-only).
     const scoreHtml = (probFinal, probRaw) => {
-        const fin = Number.isFinite(probFinal) ? probFinal.toFixed(1) + '%' : '—';
+        const fin = Number.isFinite(probFinal) ? probFinal.toFixed(1) + '%' : '--';
         const raw = Number.isFinite(probRaw) ? ` <span class="score-raw">(mentah ${probRaw.toFixed(1)})</span>` : '';
         return `<span class="score-val">${fin}</span>${raw}`;
     };
@@ -546,7 +546,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const showBuy        = isBuy && !isFiller;
             const probFinal      = Number(s.probability);
             const probRaw        = Number(s.probability_raw);
-            const fillerTip      = 'Pengisi Top 10 — keyakinan model rendah, bukan sinyal beli';
+            const fillerTip      = 'Pengisi Top 10: keyakinan model rendah, bukan sinyal beli';
             const tickShort      = safeId(s.ticker);
 
             const tpPct = tpPctOf(s);
@@ -622,8 +622,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const showBuy        = isBuy && !isFiller;
             const probFinal      = Number(s.probability || 0);
             const probRaw        = Number(s.probability_raw);
-            const scoreLabel     = Number.isFinite(probFinal) ? probFinal.toFixed(1) + '%' : '—';
-            const fillerTip      = 'Pengisi Top 10 — keyakinan model rendah, bukan sinyal beli';
+            const scoreLabel     = Number.isFinite(probFinal) ? probFinal.toFixed(1) + '%' : '--';
+            const fillerTip      = 'Pengisi Top 10: keyakinan model rendah, bukan sinyal beli';
             const sentStatus     = normSent(s.sentiment_status);
             const sentImpact     = normSent(s.sentiment_impact);
             const sentBadgeClass = sentStatus === 'POSITIF' ? 'booster' : (sentStatus === 'NEGATIF' ? 'veto' : 'neutral-sent');
@@ -651,27 +651,27 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <div>
                         <div class="dc-score">${scoreHtml(probFinal, probRaw)}</div>
-                        <div class="dc-score-lbl">Skor keyakinan <button type="button" class="btn-gloss" data-gloss aria-label="Buka glosarium skor keyakinan">?</button></div>
+                        <div class="dc-score-lbl">Skor keyakinan</div>
                     </div>
                 </div>
 
                 <div class="dc-prices">
                     <div class="dc-price-col">
                         <div class="dc-plbl">Harga</div>
-                        <div class="dc-pval primary">${s.close_price > 0 ? idr(s.close_price) : '—'}</div>
+                        <div class="dc-pval primary">${s.close_price > 0 ? idr(s.close_price) : '--'}</div>
                     </div>
                     <div class="dc-price-col">
                         <div class="dc-plbl">Target model</div>
-                        <div class="dc-pval green">${s.target_price > 0 ? idr(s.target_price) : '—'} <span class="dc-pct">(+${tpPct}%)</span></div>
+                        <div class="dc-pval green">${s.target_price > 0 ? idr(s.target_price) : '--'} <span class="dc-pct">(+${tpPct}%)</span></div>
                     </div>
                     <div class="dc-price-col">
                         <div class="dc-plbl">Stop Loss</div>
-                        <div class="dc-pval red">${s.stop_loss > 0 ? idr(s.stop_loss) : '—'} <span class="dc-pct">(${slPct}%)</span></div>
+                        <div class="dc-pval red">${s.stop_loss > 0 ? idr(s.stop_loss) : '--'} <span class="dc-pct">(${slPct}%)</span></div>
                     </div>
                 </div>
 
                 <div id="chart-${esc(tickShort)}" class="mini-chart-container" role="img" aria-label="Grafik mini ${esc(tickShort)} 60 hari. Sinyal ${showBuy ? 'riset' : 'pantau'}${isFiller ? ', pengisi Top 10 keyakinan rendah' : ''}, tren ${esc(s.trend || 'tidak diketahui')}, skor ${scoreLabel} persen."></div>
-                <p class="legal-microcopy" style="margin:4px 0 8px">Sinyal riset — bukan perintah beli/jual. Saham berisiko rugi. DYOR.</p>
+                <p class="legal-microcopy" style="margin:4px 0 8px">Sinyal riset, bukan perintah beli/jual. Saham berisiko rugi. DYOR.</p>
 
                 <div class="dc-quant-metrics">
                     ${s.sector ? `<span class="qm-tag"><span class="qm-lbl">Sektor:</span> <strong>${esc(s.sector)}</strong>${s.is_leading_sector ? ' <span class="qm-leading">· Leading</span>' : ''}</span>` : ''}
@@ -690,7 +690,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="badge ${trendClass}">${esc(s.trend)}</span>
                     <span class="badge ${rsiClass}">RSI ${esc(s.rsi)}</span>
                     <span class="badge ${sentBadgeClass}">${esc(sentImpact)}</span>
-                    <span class="sig-pill sig-pill--sm ${showBuy ? 'buy' : 'watch'}" title="${isFiller ? fillerTip : (showBuy ? 'Sinyal riset — bukan perintah beli' : 'Pantau — bukan perintah jual/beli')}">
+                    <span class="sig-pill sig-pill--sm ${showBuy ? 'buy' : 'watch'}" title="${isFiller ? fillerTip : (showBuy ? 'Sinyal riset, bukan perintah beli' : 'Pantau, bukan perintah jual/beli')}">
                         <span class="sig-dot ${showBuy ? 'green' : 'blue'}" aria-hidden="true"></span>
                         ${showBuy ? 'SINYAL RISET' : 'PANTAU'}
                     </span>${isFiller ? `<span class="badge filler" title="${fillerTip}">Pengisi, keyakinan rendah</span>` : ''}
@@ -722,12 +722,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (copyBtn) copyBtn.addEventListener('click', () => copyWatchlist(s));
             const sizeBtn = card.querySelector('[data-open-sizing]');
             if (sizeBtn) sizeBtn.addEventListener('click', () => openSizingModal(s));
-            const glossBtn = card.querySelector('[data-gloss]');
-            if (glossBtn) glossBtn.addEventListener('click', (ev) => {
-                ev.preventDefault(); ev.stopPropagation();
-                const g = document.querySelector('details.glossary');
-                if (g) { g.open = true; try { g.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) { g.scrollIntoView(); } }
-            });
             setupMultiAgentToggle(s, card);
             if (det) {
                 det.addEventListener('toggle', () => { if (det.open) ensureCardLazy(s, card, det); });
@@ -1383,7 +1377,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <td class="td-price">${fmtPrice(s.entry_price)}</td>
                     <td class="td-win">${fmtPrice(s.target_price)} <span class="td-pct">(+${tpPct}%)</span></td>
                     <td class="td-loss">${fmtPrice(s.stop_loss)} <span class="td-pct">(${slPct}%)</span></td>
-                    <td>${scoreHtml(probFinalAudit, probRawAudit)}${isFillerAudit ? ' <span class="badge filler" title="Pengisi Top 10 — keyakinan model rendah, bukan sinyal beli">Pengisi, keyakinan rendah</span>' : ''}</td>
+                    <td>${scoreHtml(probFinalAudit, probRawAudit)}${isFillerAudit ? ' <span class="badge filler" title="Pengisi Top 10: keyakinan model rendah, bukan sinyal beli">Pengisi, keyakinan rendah</span>' : ''}</td>
                     <td>${badge}</td>
                 `;
                 body.appendChild(row);
@@ -1393,8 +1387,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (filtered.length > 5) {
                     toggleBtn.classList.add('shown');
                     toggleBtn.textContent = isAuditExpanded 
-                        ? 'Hide ↑' 
-                        : `View More (${filtered.length - 5} More Signals) ↓`;
+                        ? 'Hide' 
+                        : `View More (${filtered.length - 5} More Signals)`;
                 } else {
                     toggleBtn.classList.remove('shown');
                 }
@@ -1438,7 +1432,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const scanDetailEl = document.getElementById('stat-scan-detail');
                     const liveDecided = Number(live.win || 0) + Number(live.loss || 0);
                     if (scanRateEl) {
-                        scanRateEl.textContent = liveDecided > 0 ? `${Number(live.win_rate || 0).toFixed(1)}%` : '—';
+                        scanRateEl.textContent = liveDecided > 0 ? `${Number(live.win_rate || 0).toFixed(1)}%` : '--';
                         scanRateEl.classList.toggle('stat-val--neg', liveDecided > 0 && Number(live.profit_pct || 0) < 0);
                     }
                     if (scanDetailEl) {
@@ -1543,8 +1537,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (allMonthlyData.length > 3) {
                     toggleBtn.classList.add('shown');
                     toggleBtn.textContent = isMonthlyExpanded 
-                        ? 'Hide ↑' 
-                        : `View More (${allMonthlyData.length - 3} More Months) ↓`;
+                        ? 'Hide' 
+                        : `View More (${allMonthlyData.length - 3} More Months)`;
                 } else {
                     toggleBtn.classList.remove('shown');
                 }

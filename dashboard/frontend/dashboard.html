@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AKSA | Quantitative Stock Intelligence — Screener Terminal</title>
-    <meta name="description" content="AKSA — Autonomous Quantitative Screener untuk 700+ Saham BEI / IDX">
+    <title>AKSA | Quantitative Stock Intelligence: Screener Terminal</title>
+    <meta name="description" content="AKSA: Autonomous Quantitative Screener untuk 700+ Saham BEI / IDX">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M15.2 3.5L3 28H13V20.5L10.5 20.5L15.2 11.5V3.5Z' fill='%23111111'/><path d='M16.8 3.5V11.5L21.5 20.5L19 20.5V28H29L16.8 3.5Z' fill='%230051C3'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet"></noscript>
     <script defer src="js/lightweight-charts.js"></script>
     <!-- Tanpa ?v= manual: versi aset tidak bisa lagi tidak sinkron antar file.
          Cache-Control + ETag dari backend yang menangani invalidasi (C-04/C-05). -->
@@ -63,11 +64,6 @@
             </svg>
             <span>AKSA<span class="accent">.</span></span>
         </a>
-        <div class="nav-meta">
-            <span id="session-pill" class="session-pill" aria-live="polite"></span>
-            <span id="data-freshness" class="freshness-badge" aria-live="polite"></span>
-            <span id="last-scan-time" class="last-scan" aria-live="polite"></span>
-        </div>
     </div>
 </nav>
 
@@ -77,10 +73,7 @@
 
         <!-- Left: Title + CTA -->
         <div class="hero-left">
-            <div class="hero-eyebrow">
-                <span class="pulse-dot" aria-hidden="true"></span>
-                Analisis Pasar, BEI
-            </div>
+            <div class="hero-eyebrow">Analisis Pasar · BEI / IDX</div>
             <h1 class="hero-title" id="hero-heading">
                 Discover Top Stocks<br><span class="hero-title-connector">with</span><br><span class="hero-accent">Quantitative Precision</span>
             </h1>
@@ -108,7 +101,7 @@
                 <div class="hisg-preview-hd">
                     <div>
                         <div class="hisg-label">IHSG · Jakarta Composite</div>
-                        <div id="hero-ihsg-price" class="hisg-price">—</div>
+                        <div id="hero-ihsg-price" class="hisg-price">--</div>
                     </div>
                     <div class="chart-range-tabs" role="group" aria-label="Time range" id="ihsg-range-tabs">
                         <button class="chart-tab active" id="tab-1d" onclick="switchIhsgRange(1)" aria-pressed="true">1D</button>
@@ -123,7 +116,7 @@
                     <p id="ihsg-desc" class="hisg-sub">Pindai pasar untuk melihat grafik</p>
                     <div class="chart-legend" aria-label="Legenda chart IHSG">
                         <span><span class="lg-swatch" style="background:#0051C3"></span>Harga IHSG (area)</span>
-                        <span><span class="lg-swatch" style="background:#DE5052"></span>Zona koreksi / tren turun</span>
+                        <span><span class="lg-swatch" style="background:#C23638"></span>Zona koreksi / tren turun</span>
                     </div>
                 </div>
                 <div id="ihsg-chart" class="ihsg-chart-container" role="img" aria-label="Grafik area harga IHSG. Ringkasan teks tersedia pada label harga dan deskripsi di atas."></div>
@@ -179,28 +172,28 @@
         <div class="feat-grid">
             <div class="feat-card glass-card">
                 <div class="feat-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
                 </div>
                 <h3>Real-Time Data</h3>
                 <p>Live price and volume feeds refreshed directly upon scanning.</p>
             </div>
             <div class="feat-card glass-card">
                 <div class="feat-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
                 </div>
                 <h3>20+ Indicators</h3>
                 <p>RSI, MACD, BB, OBV, ATR, VWAP, SMA &amp; Flow Analysis.</p>
             </div>
             <div class="feat-card glass-card">
                 <div class="feat-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                 </div>
                 <h3>Quant Matrix Model</h3>
                 <p>Trained across 5 years of historical IDX data with Bayesian tuning.</p>
             </div>
-            <div class="feat-card glass-card">
+            <div class="feat-card feat-card--primary glass-card">
                 <div class="feat-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                 </div>
                 <h3>Quant-Screened Top 10</h3>
                 <p>Hasil skrining kuantitatif: target model +3.0%, stop loss -1.5%, plus penalaran agen. Sinyal riset, bukan order. Saham berisiko rugi.</p>
@@ -231,29 +224,11 @@
                 <h2>Top 10 Kandidat Hasil Skrining Kuantitatif Esok Hari</h2>
                 <span class="chip green">SINYAL RISET</span>
             </div>
-            <p class="section-note">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                Harga acuan pembukaan esok hari · Target model +3.0% · Stop loss -1.5% · Sinyal riset, bukan perintah beli/jual
-            </p>
         </div>
-        <p class="legal-microcopy" style="margin:0 0 16px">Konten ini riset kuantitatif untuk edukasi — BUKAN nasihat/rekomendasi investasi. Saham berisiko rugi. Kinerja masa lalu tidak menjamin hasil. Keputusan &amp; risiko milik Anda (DYOR).</p>
+        <p class="legal-microcopy" style="margin:0 0 16px">Konten ini riset kuantitatif untuk edukasi, BUKAN nasihat/rekomendasi investasi. Saham berisiko rugi. Kinerja masa lalu tidak menjamin hasil. Keputusan &amp; risiko milik Anda (DYOR).</p>
         <p id="sample-data-tag" class="legal-microcopy hidden" style="margin:0 0 16px;font-weight:700" role="status"></p>
 
         <!-- Table -->
-        <details class="glossary">
-            <summary>Glosarium istilah <span class="legal-microcopy">(klik untuk buka)</span></summary>
-            <dl>
-                <div><dt>Skor keyakinan</dt><dd>Probabilitas akhir model setelah penyesuaian sentimen; makin tinggi makin layak dipantau.</dd></div>
-                <div><dt>Skor mentah</dt><dd>Output model murni sebelum penyesuaian sentimen; pembanding skor keyakinan.</dd></div>
-                <div><dt>RVOL</dt><dd>Volume relatif vs rata-rata; di atas 1,2x berarti minat beli/jual di atas normal.</dd></div>
-                <div><dt>ADX</dt><dd>Kekuatan tren 0–100; di atas 25 berarti tren cukup kuat untuk diikuti.</dd></div>
-                <div><dt>RSI</dt><dd>Momentum 0–100; di bawah 40 jenuh jual (pantau pantulan), di atas 65 jenuh beli (waspada koreksi).</dd></div>
-                <div><dt>MACD</dt><dd>Sinyal momentum tren; BULLISH berarti momentum menguat, BEARISH berarti melemah.</dd></div>
-                <div><dt>Bobot simulasi</dt><dd>Porsi simulasi generik per ticker, bukan saran alokasi dana pribadi.</dd></div>
-                <div><dt>SIM-WIN / SIM-LOSS / SIM-PENDING</dt><dd>Status hasil simulasi: target model tercapai, stop loss tersentuh, atau masih berjalan.</dd></div>
-                <div><dt>Sesi BEI</dt><dd>Jam dagang Bursa Indonesia: Sesi 1 pukul 09.00–12.00, Sesi 2 pukul 14.00–15.30 WIB.</dd></div>
-            </dl>
-        </details>
         <div class="table-card glass-card">
             <div class="table-scroll" role="region" aria-label="Stock recommendation table" tabindex="0">
                 <table class="stock-table" aria-label="Top 10 kandidat hasil skrining kuantitatif">
@@ -277,7 +252,7 @@
         <!-- Cards -->
         <div class="cards-hd">
             <h3>Detail Analisis (target model statistik, bukan target transaksi)</h3>
-            <p>Rincian indikator teknikal &amp; analisis kuantitatif — sinyal riset, bukan perintah beli/jual.</p>
+            <p>Rincian indikator teknikal &amp; analisis kuantitatif: sinyal riset, bukan perintah beli/jual.</p>
         </div>
         <div class="cards-grid" id="cards-grid" role="list" aria-label="Stock analysis cards"></div>
 
@@ -286,13 +261,13 @@
     <!-- Permanent Track Record Audit & Monthly Recap Section -->
     <section class="audit-section" id="audit-section" role="tabpanel" aria-labelledby="tab-btn-audit" tabindex="0">
 
-        <p class="legal-microcopy" style="margin:0 0 12px"><span class="sample-badge" style="margin-left:0;margin-right:8px">Simulasi backtest</span>Angka di bawah hasil simulasi historis — bukan hasil nyata, bukan jaminan. Saham berisiko rugi. Keputusan &amp; risiko milik Anda (DYOR).</p>
+        <p class="legal-microcopy" style="margin:0 0 12px"><span class="sample-badge" style="margin-left:0;margin-right:8px">Simulasi backtest</span>Angka di bawah hasil simulasi historis, bukan hasil nyata, bukan jaminan. Saham berisiko rugi. Keputusan &amp; risiko milik Anda (DYOR).</p>
         <div class="cards-hd hd-split">
             <div>
                 <h3>Simulasi Backtest &amp; Rekap Kumulatif</h3>
                 <p>Statistik harian, grafik equity curve simulasi, dan rekap bulanan</p>
             </div>
-            <div class="lab-sim" aria-label="Lab Simulasi — Khusus Admin">
+            <div class="lab-sim" aria-label="Lab Simulasi: Khusus Admin">
                 <p class="legal-microcopy" style="margin:0 0 8px"><strong>Data simulasi backtest 6 bulan sudah aktif di bawah.</strong> Tombol di bawah khusus Admin untuk regenerate/reset database.</p>
                 <button id="seed-sim-btn" class="btn-scan btn-ghost" onclick="runAuditSimulationSeed()">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
@@ -305,24 +280,24 @@
         <div class="audit-stats-grid" id="audit-stats-grid">
             <div class="glass-card stat-card">
                 <div class="stat-lbl">Win Rate Gabungan (simulasi + scan)</div>
-                <div id="stat-win-rate" class="stat-val">—</div>
+                <div id="stat-win-rate" class="stat-val">--</div>
                 <div class="stat-sub stat-sub--pos">Target +3.0% / SL mengikuti ATR per sinyal (bukan -1.5% tetap)</div>
             </div>
             <div class="glass-card stat-card">
                 <div class="stat-lbl">Total WIN / LOSS</div>
-                <div id="stat-win-loss" class="stat-val stat-val--sm">—</div>
+                <div id="stat-win-loss" class="stat-val stat-val--sm">--</div>
                 <div id="stat-source-split" class="stat-sub">Rincian per sumber tidak tersedia</div>
             </div>
             <div class="glass-card stat-card">
                 <div class="stat-lbl">Jumlah Return Terealisasi (%)</div>
-                <div id="stat-total-profit" class="stat-val stat-val--pos">—</div>
-                <div class="stat-sub">Tanpa compounding — penjumlahan return per sinyal</div>
+                <div id="stat-total-profit" class="stat-val stat-val--pos">--</div>
+                <div class="stat-sub">Tanpa compounding, penjumlahan return per sinyal</div>
             </div>
             <!-- Sinyal harian nyata dipisah dari backtest seed: angka gabungan
                  tidak boleh dibaca sebagai performa live (audit D-02/D-04). -->
             <div class="glass-card stat-card">
                 <div class="stat-lbl">Scan Harian Nyata</div>
-                <div id="stat-scan-win-rate" class="stat-val">—</div>
+                <div id="stat-scan-win-rate" class="stat-val">--</div>
                 <div id="stat-scan-detail" class="stat-sub">Hanya sinyal source=scan</div>
             </div>
         </div>
@@ -347,7 +322,7 @@
                 <p>Breakdown of signal accuracy and monthly returns</p>
             </div>
             <button id="toggle-monthly-btn" class="btn-scan btn-toggle" onclick="toggleMonthlyRecap()" aria-expanded="false" aria-controls="monthly-recap-table">
-                View More ↓
+                View More
             </button>
         </div>
         <div class="table-card glass-card">
@@ -381,7 +356,7 @@
                 <p>Individual history of registered signals audited by the system</p>
             </div>
             <button id="toggle-audit-btn" class="btn-scan btn-toggle" onclick="toggleAuditLog()" aria-expanded="false" aria-controls="audit-table">
-                View More ↓
+                View More
             </button>
         </div>
         <div class="audit-filters" role="group" aria-label="Filter tabel audit">
@@ -437,8 +412,8 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
             <div class="risk-body">
-                <h3>Manajemen Risiko — Bukan Nasihat Investasi</h3>
-                <p>Konten ini riset kuantitatif untuk edukasi — BUKAN nasihat/rekomendasi investasi. Saham berisiko rugi. Kinerja masa lalu tidak menjamin hasil. Keputusan &amp; risiko milik Anda (DYOR). AKSA tidak terafiliasi sekuritas mana pun; skor = output statistik, bukan jaminan.</p>
+                <h3>Manajemen Risiko: Bukan Nasihat Investasi</h3>
+                <p>Konten ini riset kuantitatif untuk edukasi, BUKAN nasihat/rekomendasi investasi. Saham berisiko rugi. Kinerja masa lalu tidak menjamin hasil. Keputusan &amp; risiko milik Anda (DYOR). AKSA tidak terafiliasi sekuritas mana pun; skor = output statistik, bukan jaminan.</p>
                 <div class="risk-pills">
                     <span class="rpill"><span class="rpill-lbl">SINYAL</span> Acuan harga pembukaan esok hari</span>
                     <span class="rpill"><span class="rpill-lbl red">STOP LOSS</span> –1.5%</span>
@@ -451,7 +426,7 @@
 
 <!-- FOOTER -->
 <footer class="footer" role="contentinfo">
-    <p class="footer-note">Riset kuantitatif untuk edukasi — bukan nasihat investasi. Saham berisiko rugi. Keputusan &amp; risiko milik Anda (DYOR).</p>
+    <p class="footer-note">Riset kuantitatif untuk edukasi, bukan nasihat investasi. Saham berisiko rugi. Keputusan &amp; risiko milik Anda (DYOR).</p>
 </footer>
 
 <!-- Sizing modal -->
@@ -462,7 +437,7 @@
             <h3 id="sizing-title" style="margin:0;">Hitung Sizing Posisi (simulasi)</h3>
             <button type="button" class="modal-close-btn" data-close-sizing aria-label="Tutup modal" style="background:none;border:none;font-size:24px;cursor:pointer;color:var(--c-medium-gray);line-height:1;padding:8px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;">&times;</button>
         </div>
-        <p class="legal-microcopy" style="margin:0 0 12px">Ticker <strong id="sizing-ticker">—</strong> · Entry <span id="sizing-entry">—</span> · SL <span id="sizing-sl">—</span></p>
+        <p class="legal-microcopy" style="margin:0 0 12px">Ticker <strong id="sizing-ticker">--</strong> · Entry <span id="sizing-entry">--</span> · SL <span id="sizing-sl">--</span></p>
         <label class="audit-filter">Modal (Rp)
             <input type="number" id="sizing-modal-input" min="0" step="10000" value="10000000" inputmode="numeric">
         </label>

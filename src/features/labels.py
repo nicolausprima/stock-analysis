@@ -43,3 +43,60 @@ def add_open_to_close_label(
     # Last row has no next session: unlabeled, drop (not false-negative 0).
     df = df.iloc[:-1].copy()
     return df
+
+
+def compute_triple_barrier_label(
+    df: pd.DataFrame,
+    tp: float = PROFIT_THRESHOLD,
+    sl: float = 0.015,
+    horizon: int = 5,
+) -> pd.Series:
+    """Triple-barrier label: enter at Open[t+1], exit over t+1..t+horizon.
+
+    Returns float Series (1.0 if TP hit strictly before SL, 0.0 otherwise,
+    NaN for the trailing ``horizon`` rows that lack a complete future window).
+    Conservative tie-break: if both TP and SL are touched in the same bar,
+    label is 0.0.
+    """
+    n = len(df)
+    out = pd.Series(float("nan"), index=df.index, dtype="float")
+    if n <= horizon or horizon < 1:
+        return out
+
+    opens = df["Open"].to_numpy(dtype=float)
+    highs = df["High"].to_numpy(dtype=float)
+    lows = df["Low"].to_numpy(dtype=float)
+
+    for i in range(n - horizon):
+        entry = opens[i + 1]
+        if not (entry > 0):
+            continue
+        tp_price = entry * (1.0 + tp)
+        sl_price = entry * (1.0 - sl)
+        label = 0.0
+        for j in range(i + 1, i + 1 + horizon):
+            hit_sl = lows[j] <= sl_price
+            hit_tp = highs[j] >= tp_price
+            if hit_sl:
+                label = 0.0
+                break
+            if hit_tp:
+                label = 1.0
+                break
+        out.iloc[i] = label
+    return out
+
+
+def add_triple_barrier_label(
+    df: pd.DataFrame,
+    tp: float = PROFIT_THRESHOLD,
+    sl: float = 0.015,
+    horizon: int = 5,
+) -> pd.DataFrame:
+    """Copy ``df`` + ``Target`` col using triple-barrier; drop incomplete tail."""
+    df = df.copy()
+    label = compute_triple_barrier_label(df, tp=tp, sl=sl, horizon=horizon)
+    valid = label.notna()
+    df = df.loc[valid].copy()
+    df["Target"] = label.loc[valid].astype(int)
+    return df

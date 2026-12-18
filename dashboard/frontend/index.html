@@ -4,16 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AKSA | Quantitative Stock Intelligence — Autonomous IDX Screener</title>
+    <title>AKSA | Quantitative Stock Intelligence: Autonomous IDX Screener</title>
     <meta name="description"
-        content="AKSA (Quantitative Stock Intelligence) — Autonomous screener engineered for the Indonesia Stock Exchange (IDX / BEI). Evaluates 700+ equities daily using quantitative decision trees, 20+ technical indicators, and multi-agent risk consensus.">
+        content="AKSA (Quantitative Stock Intelligence): Autonomous screener engineered for the Indonesia Stock Exchange (IDX / BEI). Evaluates 700+ equities daily using quantitative decision trees, 20+ technical indicators, and multi-agent risk consensus.">
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M15.2 3.5L3 28H13V20.5L10.5 20.5L15.2 11.5V3.5Z' fill='%23111111'/><path d='M16.8 3.5V11.5L21.5 20.5L19 20.5V28H29L16.8 3.5Z' fill='%230051C3'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
-        rel="stylesheet">
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+            rel="stylesheet">
+    </noscript>
     <link rel="stylesheet" href="css/landing.css">
 
 </head>
@@ -31,9 +36,9 @@
 
         <!-- TOP NAVIGATION -->
         <nav class="top-nav" role="navigation" aria-label="Main navigation">
-            <a href="#hero" class="nav-brand" id="nav-brand" title="AKSA — Quantitative Stock Intelligence">
+            <a href="#hero" class="nav-brand" id="nav-brand" title="AKSA: Quantitative Stock Intelligence">
                 <svg class="aksa-logo-mark" viewBox="0 0 32 32" width="26" height="26" fill="none"
-                    xmlns="http://www.w3.org/2000/svg" aria-label="AKSA Apex Alpha Mark">
+                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <defs>
                         <linearGradient id="aksaCobaltGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#0066FF" />
@@ -53,11 +58,11 @@
                 <a href="#features" class="nav-link">Architecture</a>
                 <a href="#pipeline" class="nav-link">Pipeline</a>
                 <a href="#performance" class="nav-link">Telemetry</a>
-                <a href="dashboard.html" class="nav-cta-drawer">Launch AKSA Terminal →</a>
+                <a href="dashboard.html" class="nav-cta-drawer">Launch AKSA Terminal</a>
             </div>
             <div class="nav-actions-wrap">
                 <a href="dashboard.html" class="nav-cta">
-                    <span class="nav-cta-text-full">Launch Terminal →</span>
+                    <span class="nav-cta-text-full">Launch Terminal</span>
                     <span class="nav-cta-text-mobile">Terminal</span>
                 </a>
                 <button class="nav-mobile-toggle" id="navMobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -72,11 +77,7 @@
         <header class="hero" id="hero">
             <div class="hero-layout">
 
-                <!-- 🟢 Modern Status Pill Badge (Centered) -->
-                <div class="hero-live-badge">
-                    <span class="live-pulse-dot"></span>
-                    <span>AKSA · Autonomous Stock Screener for 700+ IDX Equities</span>
-                </div>
+                <p class="hero-dateline">BEI / IDX DAILY CYCLE · 16:05 WIB</p>
 
                 <!-- Monolithic Centered Title Stack with Clean Vector Overlay -->
                 <div class="hero-title-wrap">
@@ -117,13 +118,13 @@
                 <!-- Punchy, High-Converting Hero Description -->
                 <p class="hero-desc hero-editorial-body">
                     AKSA evaluates 700+ IDX tickers daily using 20+ technical indicators, news risk filtering, and
-                    5-agent consensus. Target Model +3.0% / SL -1.5%. Bukan jaminan profit — saham berisiko rugi.
+                    5-agent consensus. Target Model +3.0% / SL -1.5%. Bukan jaminan profit: saham berisiko rugi.
                 </p>
 
                 <!-- Fully Rounded Pill CTA Actions (Centered) -->
                 <div class="hero-cta-actions">
                     <a href="dashboard.html" class="hero-btn-pill-primary">
-                        Launch AKSA Terminal →
+                        Launch AKSA Terminal
                     </a>
                     <a href="#live-intelligence" class="hero-btn-pill-secondary">
                         View Daily Signals
@@ -142,13 +143,14 @@
             </div>
         </header>
 
+        <main id="main-content">
         <!-- SECTION 00: MARKET INTELLIGENCE & SIGNALS -->
         <section class="section section-live-intel" id="live-intelligence">
             <div class="section-hdr reveal">
                 <h2>Market Intelligence &amp; Signals</h2>
                 <span>00 · Quant-Screened Setups</span>
             </div>
-            <p class="legal-microcopy reveal" style="margin:0 0 16px">Contoh tampilan hasil skrining kuantitatif —
+            <p class="legal-microcopy reveal" style="margin:0 0 16px">Contoh tampilan hasil skrining kuantitatif:
                 sinyal riset, bukan perintah beli/jual. Saham berisiko rugi. DYOR.</p>
 
             <div class="intel-grid reveal">
@@ -181,22 +183,22 @@
                             <line x1="370" y1="28" x2="435" y2="15" stroke="#0051C3" stroke-width="2" />
 
                             <!-- Branching Line Vectors -->
-                            <line x1="95" y1="70" x2="150" y2="34" stroke="#8C8C8C" stroke-width="0.9"
+                            <line x1="95" y1="70" x2="150" y2="34" stroke="#6E6E6E" stroke-width="0.9"
                                 stroke-dasharray="2 2" />
-                            <line x1="150" y1="34" x2="230" y2="44" stroke="#8C8C8C" stroke-width="0.9"
+                            <line x1="150" y1="34" x2="230" y2="44" stroke="#6E6E6E" stroke-width="0.9"
                                 stroke-dasharray="2 2" />
-                            <line x1="230" y1="44" x2="290" y2="22" stroke="#8C8C8C" stroke-width="0.9"
+                            <line x1="230" y1="44" x2="290" y2="22" stroke="#6E6E6E" stroke-width="0.9"
                                 stroke-dasharray="2 2" />
-                            <line x1="290" y1="22" x2="370" y2="28" stroke="#8C8C8C" stroke-width="0.9"
+                            <line x1="290" y1="22" x2="370" y2="28" stroke="#6E6E6E" stroke-width="0.9"
                                 stroke-dasharray="2 2" />
 
                             <!-- Nodes -->
                             <circle cx="25" cy="88" r="3.5" fill="#404040" />
                             <circle cx="95" cy="70" r="3.5" fill="#404040" />
-                            <circle cx="150" cy="34" r="2.5" fill="#8C8C8C" />
+                            <circle cx="150" cy="34" r="2.5" fill="#6E6E6E" />
                             <circle cx="160" cy="76" r="3.5" fill="#404040" />
                             <circle cx="230" cy="44" r="4" fill="#404040" />
-                            <circle cx="290" cy="22" r="2.5" fill="#8C8C8C" />
+                            <circle cx="290" cy="22" r="2.5" fill="#6E6E6E" />
                             <circle cx="300" cy="52" r="3.5" fill="#404040" />
                             <circle cx="370" cy="28" r="4.5" fill="#404040" />
 
@@ -230,8 +232,8 @@
                             <span class="t-v" style="color: var(--c-sell);">-25% NEWS VETO ACTIVE</span>
                         </div>
                         <div class="intel-tele-row">
-                            <span class="t-k">PIPELINE LATENCY:</span>
-                            <span class="t-v">&lt;5ms IN-MEMORY BUS</span>
+                            <span class="t-k">PIPELINE BUS:</span>
+                            <span class="t-v">LOCAL FASTAPI IN-MEMORY</span>
                         </div>
                         <div class="intel-tele-row">
                             <span class="t-k">POSITION SIZING:</span>
@@ -258,7 +260,7 @@
 
                     <div class="terminal-signal-list">
                         <div style="background:#FFFFFF; padding:8px 16px; border-bottom:1px solid var(--c-border);">
-                            <p class="legal-microcopy" style="margin:0;">Contoh ilustrasi — sinyal riset, bukan perintah beli/jual. Harga contoh, bukan rekomendasi harga.</p>
+                            <p class="legal-microcopy" style="margin:0;">Contoh ilustrasi [SIMULASI]: sinyal riset, bukan perintah beli/jual. Harga contoh, bukan rekomendasi harga.</p>
                         </div>
                         <div class="terminal-signal-header" style="background:#FAFAFA; padding:8px 20px; display:grid; grid-template-columns:1.15fr 0.95fr 1.25fr 0.85fr; gap:8px; font-family:var(--font-mono); font-size:9px; font-weight:600; color:var(--c-muted); letter-spacing:0.5px; border-bottom:1px solid var(--c-border); text-transform:uppercase;">
                             <span>Emiten</span>
@@ -329,7 +331,7 @@
 
                     <div class="intel-card-footer">
                         <span>Consensus: 5/5 Unanimous</span>
-                        <span>Latency: &lt;5ms</span>
+                        <span>Mode: Daily Batch</span>
                     </div>
                 </div>
 
@@ -444,8 +446,8 @@
                                 <circle cx="244" cy="46" r="3" fill="#404040" />
                                 <circle cx="272" cy="36" r="5" fill="#0051C3" />
 
-                                <text x="182" y="32" font-family="ui-monospace, monospace" font-size="10.5"
-                                    font-weight="600" fill="#0051C3">PEAK: 7,340</text>
+                                <text x="155" y="32" font-family="ui-monospace, monospace" font-size="10.5"
+                                    font-weight="600" fill="#0051C3">PEAK: 7,340 [SIM]</text>
                             </g>
 
                             <!-- Bottom Metrics Strip -->
@@ -455,7 +457,7 @@
                                 <text x="12" y="18" font-family="ui-monospace, monospace" font-size="9.5"
                                     font-weight="600" fill="#595959">USD/IDR EXCHANGE RATE</text>
                                 <text x="12" y="40" font-family="Montserrat, sans-serif" font-size="13"
-                                    font-weight="700" fill="#404040">15,820</text>
+                                    font-weight="700" fill="#404040">15,820 [SIM]</text>
                                 <text x="12" y="58" font-family="ui-monospace, monospace" font-size="9"
                                     fill="#595959">STABLE · VELOCITY +0.2%</text>
 
@@ -600,7 +602,7 @@
                                 <polyline points="120,122 150,117 180,109 210,102 240,92 275,82" fill="none"
                                     stroke="#0051C3" stroke-width="2.2" />
                                 <polyline points="120,127 150,123 180,117 210,111 240,105 275,97" fill="none"
-                                    stroke="#8C8C8C" stroke-width="1.4" stroke-dasharray="3 2" />
+                                    stroke="#6E6E6E" stroke-width="1.4" stroke-dasharray="3 2" />
 
                                 <line x1="12" y1="140" x2="276" y2="140" stroke="#FAFAFA" stroke-width="1" />
 
@@ -708,10 +710,10 @@
                                     <text x="-30" y="-30" font-family="Montserrat, sans-serif" font-size="14"
                                         font-weight="700" fill="#595959">BEAR RESISTANCE</text>
                                     <text x="-30" y="-14" font-family="ui-monospace, monospace" font-size="10.5"
-                                        font-weight="500" fill="#8C8C8C">ABSORBED BY VOLUME</text>
+                                        font-weight="500" fill="#6E6E6E">ABSORBED BY VOLUME</text>
                                     <!-- Force Arrow Down -->
-                                    <line x1="85" y1="-30" x2="85" y2="25" stroke="#8C8C8C" stroke-width="3" />
-                                    <polygon points="85,35 78,20 92,20" fill="#8C8C8C" />
+                                    <line x1="85" y1="-30" x2="85" y2="25" stroke="#6E6E6E" stroke-width="3" />
+                                    <polygon points="85,35 78,20 92,20" fill="#6E6E6E" />
                                 </g>
                             </g>
 
@@ -805,10 +807,10 @@
                                         dominant-baseline="central">MACRO</text>
                                     <text x="56" y="21" font-family="Montserrat, sans-serif" font-size="11"
                                         font-weight="700" fill="#404040">IHSG &amp; USD</text>
-                                    <text x="140" y="20" font-family="ui-monospace, monospace" font-size="8.5"
-                                        font-weight="500" fill="#595959">IHSG: 7,340</text>
-                                    <text x="218" y="20" font-family="ui-monospace, monospace" font-size="8.5"
-                                        font-weight="600" fill="#0051C3">USD: 15,820</text>
+                                    <text x="134" y="20" font-family="ui-monospace, monospace" font-size="8.5"
+                                        font-weight="500" fill="#595959">IHSG: 7,340 [SIM]</text>
+                                    <text x="220" y="20" font-family="ui-monospace, monospace" font-size="8.5"
+                                        font-weight="600" fill="#0051C3">USD: 15,820 [SIM]</text>
                                     <text x="288" y="20" font-family="ui-monospace, monospace" font-size="8.5"
                                         font-weight="600" fill="#404040">SYNCED</text>
                                     <line x1="8" y1="30" x2="340" y2="30" stroke="#FAFAFA" stroke-width="1" />
@@ -829,7 +831,7 @@
                                     <text x="140" y="20" font-family="ui-monospace, monospace" font-size="8.5"
                                         font-weight="500" fill="#595959">Indonesian Media</text>
                                     <text x="218" y="20" font-family="ui-monospace, monospace" font-size="8.5"
-                                        font-weight="600" fill="#DE5052">Veto: -25%</text>
+                                        font-weight="600" fill="#C23638">Veto: -25%</text>
                                     <text x="290" y="20" font-family="ui-monospace, monospace" font-size="8.5"
                                         font-weight="600" fill="#404040">ACTIVE</text>
                                     <line x1="8" y1="30" x2="340" y2="30" stroke="#FAFAFA" stroke-width="1" />
@@ -924,8 +926,8 @@
                     </div>
                 </div>
 
-                <!-- Step 3: Multi-Signal Output Preview (Uniform 3-Row Monitor Card) -->
-                <div class="pipeline-cell">
+                <!-- Step 3: Multi-Signal Output Preview (Weighted Output Card) -->
+                <div class="pipeline-cell pipeline-cell--output">
                     <span class="pipe-num">
                         <span>03 · Output Signals</span>
                     </span>
@@ -937,7 +939,7 @@
                         <svg viewBox="0 0 380 230" preserveAspectRatio="xMidYMid meet">
                             <rect width="380" height="230" fill="#FFFFFF" />
                             <text x="16" y="24" font-family="ui-monospace, monospace" font-size="10" font-weight="600"
-                                fill="#404040">Top Ranked Buy Signals</text>
+                                fill="#404040">Top Ranked Buy Signals [SIMULASI]</text>
 
                             <!-- Mini Signal Output Rows (3 Aligned Stock Candidate Cards) -->
                             <g transform="translate(16, 38)">
@@ -1018,7 +1020,7 @@
             </div>
             <p class="legal-microcopy reveal" style="margin:0 0 16px"><span class="sample-badge"
                     style="margin-left:0;margin-right:8px">Simulasi backtest</span>Angka historis di bawah berasal dari
-                simulasi backtest internal (gross-of-cost, tanpa penyesuaian penuh biaya/slippage/dampak pasar) — bukan
+                simulasi backtest internal (gross-of-cost, tanpa penyesuaian penuh biaya/slippage/dampak pasar), bukan
                 hasil nyata dan bukan jaminan. Metodologi teraudit belum dipublikasikan; angka dapat berubah setelah
                 pipeline tunggal + audit independen.</p>
 
@@ -1028,7 +1030,7 @@
                     <span class="m-badge audit">SIMULASI INTERNAL</span>
                     <!-- Angka diisi dari /api/audit/recap. Tidak ada angka hardcode:
                          klaim publik wajib sama dengan database (audit D-02). -->
-                    <div class="m-val" data-stat="win-rate">—</div>
+                    <div class="m-val" data-stat="win-rate">--</div>
                     <div class="m-accent-line green"></div>
                     <div class="m-lbl">Win Rate Simulasi (belum teraudit)</div>
                     <div class="m-sub" data-stat="win-loss">Memuat data audit…</div>
@@ -1037,7 +1039,7 @@
                 <!-- Metric 2: Cumulative Return -->
                 <div class="metric-item">
                     <span class="m-badge alpha">SIMULASI HIPOTETIS</span>
-                    <div class="m-val highlight-red" data-stat="total-profit">—</div>
+                    <div class="m-val highlight-red" data-stat="total-profit">--</div>
                     <div class="m-accent-line"></div>
                     <div class="m-lbl">Jumlah Return Terealisasi (simulasi)</div>
                     <div class="m-sub">Penjumlahan return per sinyal dari DB audit, gross-of-cost</div>
@@ -1053,10 +1055,10 @@
                 </div>
 
                 <!-- Metric 4: volume sinyal teraudit (menggantikan "<5 ms" yang
-                     bukan hasil pengukuran — audit C-10) -->
+                     bukan hasil pengukuran, audit C-10) -->
                 <div class="metric-item">
                     <span class="m-badge cache">AUDIT TRACK RECORD</span>
-                    <div class="m-val" data-stat="total-signals">—</div>
+                    <div class="m-val" data-stat="total-signals">--</div>
                     <div class="m-accent-line dark"></div>
                     <div class="m-lbl">Sinyal Tercatat di DB Audit</div>
                     <div class="m-sub" data-stat="pending">Termasuk sinyal yang belum diputus</div>
@@ -1097,13 +1099,13 @@
             <div class="cta-bracket-top">Riset Kuantitatif Harian · 16:05 WIB</div>
             <h2>Lihat Kandidat Hasil Skrining Sebelum Market Open</h2>
             <p>Top 10 kandidat skrining kuantitatif. Konsensus 5 agen. Target model +3.0%. Alokasi generik Half-Kelly
-                (bukan saran personal). Sinyal riset — bukan perintah beli/jual. Saham berisiko rugi.</p>
+                (bukan saran personal). Sinyal riset, bukan perintah beli/jual. Saham berisiko rugi.</p>
 
             <!-- Closing Proof Strip -->
             <div class="cta-proof-strip">
                 <div class="cta-proof-item">
                     <span class="cta-proof-k">SIM WIN RATE*</span>
-                    <span class="cta-proof-v" data-stat="win-rate">—</span>
+                    <span class="cta-proof-v" data-stat="win-rate">--</span>
                 </div>
                 <div class="cta-proof-item">
                     <span class="cta-proof-k">CYCLE TIME</span>
@@ -1121,12 +1123,13 @@
 
             <!-- Helin Cobalt Blue Action Button -->
             <a href="dashboard.html" class="btn-launch-primary">
-                Launch AKSA Terminal →
+                Launch AKSA Terminal
             </a>
             <div class="cta-subnote">
                 Transparent signals with full agent reasoning and interactive charts included.
             </div>
         </section>
+        </main>
 
         <!-- FOOTER (CLEAN 3-COLUMN ARCHITECTURE) -->
         <footer class="footer" role="contentinfo">
@@ -1135,7 +1138,7 @@
                 <div class="footer-col">
                     <div class="footer-title">AKSA<span class="accent">.</span></div>
                     <p class="footer-desc">
-                        Quantitative Stock Intelligence — autonomous screener engineered for the Indonesia Stock
+                        Quantitative Stock Intelligence: autonomous screener engineered for the Indonesia Stock
                         Exchange (IDX / BEI). Evaluates 700+ equities daily using quantitative decision trees, 20+
                         technical indicators, and multi-agent risk consensus.
                     </p>
@@ -1149,7 +1152,7 @@
                 <div class="footer-col">
                     <div class="footer-title">NAVIGATION</div>
                     <div class="footer-links">
-                        <a href="dashboard.html">Screener Terminal →</a>
+                        <a href="dashboard.html">Screener Terminal</a>
                         <a href="#features">Architecture Specs</a>
                         <a href="#pipeline">Execution Pipeline</a>
                         <a href="#performance">Performance Audit</a>
@@ -1172,7 +1175,7 @@
             <!-- Footer Bottom Bar & Disclaimer -->
             <div class="footer-bottom">
                 <div class="footer-disclaimer">
-                    <strong>Disclaimer:</strong> Konten ini riset kuantitatif untuk edukasi — BUKAN nasihat/rekomendasi
+                    <strong>Disclaimer:</strong> Konten ini riset kuantitatif untuk edukasi, BUKAN nasihat/rekomendasi
                     investasi. Saham berisiko rugi. Angka bertanda * adalah hasil simulasi backtest hipotetis
                     (gross-of-cost), bukan hasil nyata, dan kinerja masa lalu tidak menjamin hasil. Keputusan &amp;
                     risiko milik Anda (DYOR). AKSA tidak terafiliasi sekuritas mana pun; skor = output statistik, bukan
@@ -1428,24 +1431,13 @@
                         navMobileToggle.setAttribute('aria-expanded', 'false');
                     }
                 });
-            }
 
-            // Keyboard navigation
-            if (spineThumb) {
-                spineThumb.addEventListener('keydown', (e) => {
-                    const step = 150;
-                    if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-                        window.scrollBy({ top: step, behavior: 'smooth' });
-                        e.preventDefault();
-                    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-                        window.scrollBy({ top: -step, behavior: 'smooth' });
-                        e.preventDefault();
-                    } else if (e.key === 'Home') {
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                        e.preventDefault();
-                    } else if (e.key === 'End') {
-                        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
-                        e.preventDefault();
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && navLinks.classList.contains('is-open')) {
+                        navLinks.classList.remove('is-open');
+                        navMobileToggle.classList.remove('is-active');
+                        navMobileToggle.setAttribute('aria-expanded', 'false');
+                        navMobileToggle.focus();
                     }
                 });
             }
@@ -1462,10 +1454,10 @@
                 });
             };
             const unavailable = () => {
-                set('win-rate', '—');
+                set('win-rate', '--');
                 set('win-loss', 'Data audit belum tersedia');
-                set('total-profit', '—');
-                set('total-signals', '—');
+                set('total-profit', '--');
+                set('total-signals', '--');
             };
             fetch('/api/audit/recap', { headers: { 'Accept': 'application/json' } })
                 .then(r => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
@@ -1476,7 +1468,7 @@
                         return;
                     }
                     const decided = Number(s.win_count || 0) + Number(s.loss_count || 0);
-                    set('win-rate', decided > 0 ? Number(s.win_rate).toFixed(1) + '%' : '—');
+                    set('win-rate', decided > 0 ? Number(s.win_rate).toFixed(1) + '%' : '--');
                     set('win-loss', decided > 0
                         ? `${s.win_count} SIM-WIN / ${s.loss_count} SIM-LOSS · ${decided} sinyal diputus`
                         : 'Belum ada sinyal yang diputus');
@@ -1491,6 +1483,7 @@
         // Page Exit Transition
         document.querySelectorAll('a[href="dashboard.html"]').forEach(link => {
             link.addEventListener('click', function (e) {
+                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
                 e.preventDefault();
                 document.body.classList.remove('page-loaded');
                 document.body.classList.add('page-exiting');

@@ -263,6 +263,8 @@ def run_daily_after_market_job(skip_download=False, broadcast_telegram=True, sav
     combined_df.replace([np.inf, -np.inf], np.nan, inplace=True)
     # AI-06: TANPA fillna(0). Baris warm-up/missing ditolak per-ticker di
     # bawah (skip), bukan diisi nol (RSI=0 = sinyal oversold palsu).
+    from src.features.cross_sectional import add_cross_sectional_features
+    combined_df = add_cross_sectional_features(combined_df)
 
     # Ekstraksi Feature Embeddings
     embed_df = extract_chart_feature_embeddings(combined_df)
@@ -308,18 +310,14 @@ def run_daily_after_market_job(skip_download=False, broadcast_telegram=True, sav
     combined_df['Probability'] = (probabilities * 100).round(1)
 
     is_block_mode = macro_eval.get('mode') == 'BLOCK'
-    min_prob = 75.0 if is_block_mode else 65.0
+    eff_prob = min(95.0, (decision_threshold + (0.05 if is_block_mode else 0.0)) * 100.0)
 
-    # Prioritaskan sinyal beli konvinsi tinggi (Signal == 1 & Prob >= min_prob)
-    high_conviction = combined_df[(combined_df['Signal'] == 1) & (combined_df['Probability'] >= min_prob)].sort_values('Probability', ascending=False)
-    
-    # Lengkapi hingga minimal 15 kandidat terbaik dari universe bursa untuk menjamin Top 10 penuh
-    if len(high_conviction) < 15:
-        secondary = combined_df[combined_df['Probability'] >= min_prob].sort_values('Probability', ascending=False)
-        remaining = combined_df.sort_values('Probability', ascending=False)
-        candidate_df = pd.concat([high_conviction, secondary, remaining]).drop_duplicates(subset=['Ticker']).head(15)
-    else:
-        candidate_df = high_conviction.head(15)
+    # Hanya ambil sinyal high-conviction (Signal == 1 & Probability >= eff_prob).
+    # Jangan paksa kuota 10 dengan filler berkeyakinan rendah.
+    high_conviction = combined_df[
+        (combined_df['Signal'] == 1) & (combined_df['Probability'] >= eff_prob)
+    ].sort_values('Probability', ascending=False)
+    candidate_df = high_conviction.head(15)
     hc_tickers = set(high_conviction['Ticker'].tolist())
 
     from src.agents.ihsg_macro_agent import get_ticker_sector
@@ -414,9 +412,11 @@ def run_daily_after_market_job(skip_download=False, broadcast_telegram=True, sav
     rotated_candidates = _apply_rotation_diversification(filtered_candidates)
     results = rotated_candidates[:10]
 
-    # Simpan sinyal baru ke SQLite database audit & cache JSON
+    # Simpan hanya sinyal high-conviction ke SQLite database audit
     if save_to_db:
-        save_signals_to_db(results)
+        hc_results = [r for r in results if r.get("is_high_conviction")]
+        if hc_results:
+            save_signals_to_db(hc_results)
 
     now_wib = _get_wib_now()
     payload = {
