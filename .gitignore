@@ -67,10 +67,13 @@ Thumbs.db
 # ── Internal Documentation / Agent Docs ────────────────
 AGENTS.md
 CLAUDE.md
+GEMINI.md
 DESIGN.md
 PROJECT_OVERVIEW.md
 AUDIT_REVIEW.md
 memory/
+.freebuff/
+node_modules/
 
 # ── Docker ───────────────────────────────────────────────
 # (docker-compose.yml dan Dockerfile tetap di-track)
