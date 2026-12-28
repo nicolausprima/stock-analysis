@@ -1,10 +1,10 @@
 {
   "status": "success",
   "schema_version": 2,
-  "scan_id": "d3e9e6dd2d5743f58a5bd469de1bc8f7",
-  "generated_at": "2026-12-24T23:22:53+07:00",
-  "timestamp": "2026-12-24 23:22:53",
-  "data_date": "2026-12-24",
+  "scan_id": "914c95910a814b64b8b6e65bda49504d",
+  "generated_at": "2026-12-25T23:29:14+07:00",
+  "timestamp": "2026-12-25 23:29:14",
+  "data_date": "2026-12-25",
   "total_scanned": 569,
   "macro_eval": {
     "status": "success",
@@ -14,20 +14,17 @@
     "prob_threshold": 0.8,
     "stop_loss_pct": 0.01,
     "details": [
-      "\u2022 USD/IDR: Rp 18,347 (-0.29% Menguat) \u2705",
-      "\u2022 Bursa Asia (Nikkei/HSI/STI): Flat (+0.25%) \u2796",
-      "\u2022 Bursa Wall St (S&P500/NASDAQ): Rata-rata +0.77% \u2705",
+      "\u2022 USD/IDR: Rp 18,425 (Stabil) \u2796",
+      "\u2022 Bursa Asia (Nikkei/HSI/STI): Rata-rata +0.52% \u2705",
+      "\u2022 Bursa Wall St (S&P500/NASDAQ): Rata-rata +0.67% \u2705",
       "\u2022 Teknikal IHSG: 5189.2 < SMA20 5268.8 (Downtrend) \u26a0\ufe0f",
-      "\u2022 Sentimen Berita Makro: POSITIF (+0.22) \u2705",
-      "\u2022 Komoditas: \ud83d\udfe2 Nikel & Tembaga (Metals): +1.4% (Positive Momentum)",
-      "\u2022 Komoditas: \ud83d\udfe2 Minyak Nabati / CPO (CBOT Soyoil): +1.5% (Positive Momentum)",
-      "\u2022 Komoditas: \u26a0\ufe0f Minyak Mentah (WTI / Brent): -1.8% (Mild Correction Drag)",
+      "\u2022 Sentimen Berita Makro: POSITIF (+0.21) \u2705",
       "\u2022 Sektor Terkuat (Inflow): Teknologi, Finansial, Kesehatan \u26a1"
     ],
     "news_sentiment": {
-      "score": 0.22,
+      "score": 0.21,
       "label": "POSITIF",
-      "reason": "Analisis sentimen AI dari 7 berita makroekonomi (Naik (+1.0), Tumbuh (+1.5)).",
+      "reason": "Analisis sentimen AI dari 7 berita makroekonomi (Menguat (+1.3), Naik (+1.0), Melemah (-1.2)).",
       "headlines": [
         {
           "title": "BI-Rate meningkat lima kali sepanjang 2026 \u2013 Cicilan KPR 'naik, naik, naik' - BBC",
@@ -36,33 +33,34 @@
           "score": 0.857
         },
         {
-          "title": "BI Rate Naik Lagi demi Merapikan Puzzle Ekonomi - harian.disway.id - HARIAN DISWAY",
-          "source": "HARIAN DISWAY",
-          "sentiment": "POSITIF \u2705",
-          "score": 0.286
-        },
-        {
           "title": "Pengaruh BI Rate terhadap Saham dan IHSG Menjelang RDG BI Desember 2026 - Ajaib",
           "source": "Ajaib",
           "sentiment": "NETRAL \u2796",
           "score": 0.0
         },
         {
-          "title": "Kenaikan BI Rate Belum Cukup Dongkrak Rupiah, Ini Faktor Penekan pada 2027 - kontan.co.id",
-          "source": "kontan.co.id",
+          "title": "BI Rate Naik, Siapa yang Menikmati? - Kompas.id",
+          "source": "Kompas.id",
+          "sentiment": "POSITIF \u2705",
+          "score": 0.286
+        },
+        {
+          "title": "Video:Tantangan Pemerintah Capai Target Pertumbuhan Ekonomi 6% di 2027 - CNBC Indonesia",
+          "source": "CNBC Indonesia",
           "sentiment": "NETRAL \u2796",
           "score": 0.0
         },
         {
-          "title": "Hilirisasi Presiden Prabowo Diproyeksikan Perkuat Rupiah Tahun 2027 - TVRI News",
-          "source": "TVRI News",
-          "sentiment": "NETRAL \u2796",
-          "score": 0.0
+          "title": "BI Rate Naik, Seberapa Mahal Harga yang Harus Dibayar Ekonomi RI? - BritaBrita.com",
+          "source": "BritaBrita.com",
+          "sentiment": "POSITIF \u2705",
+          "score": 0.286
         }
       ],
       "highlights": [
-        "Naik (+1.0)",
-        "Tumbuh (+1.5)"
+        "Melemah (-1.2)",
+        "Menguat (+1.3)",
+        "Naik (+1.0)"
       ]
     },
     "sector_rotation": {
@@ -90,39 +88,39 @@
       "cues": {
         "COAL": {
           "name": "Batubara (Coal Proxy)",
-          "avg_return_pct": -0.23,
+          "avg_return_pct": 0.47,
           "status": "NEUTRAL",
           "booster": 0.0
         },
         "NICKEL_COPPER": {
           "name": "Nikel & Tembaga (Metals)",
-          "avg_return_pct": 1.44,
+          "avg_return_pct": 0.84,
           "status": "NEUTRAL",
-          "booster": 1.5
+          "booster": 0.0
         },
         "CPO": {
           "name": "Minyak Nabati / CPO (CBOT Soyoil)",
-          "avg_return_pct": 1.52,
-          "status": "BULLISH_BOOST",
-          "booster": 1.5
+          "avg_return_pct": 0.16,
+          "status": "NEUTRAL",
+          "booster": 0.0
         },
         "GOLD": {
           "name": "Emas Dunia (COMEX Gold)",
-          "avg_return_pct": 0.83,
+          "avg_return_pct": 0.78,
           "status": "NEUTRAL",
           "booster": 0.0
         },
         "OIL": {
           "name": "Minyak Mentah (WTI / Brent)",
-          "avg_return_pct": -1.77,
-          "status": "BEARISH_DRAG",
-          "booster": -1.5
+          "avg_return_pct": -0.14,
+          "status": "NEUTRAL",
+          "booster": 0.0
         }
       },
       "sector_boosters": {
         "Energi": 0.0,
-        "Bahan Baku": 1.5,
-        "Konsumer Primer": 1.5
+        "Bahan Baku": 0.0,
+        "Konsumer Primer": 0.0
       },
       "stock_modifiers": {
         "ADRO": 0.0,
@@ -133,33 +131,33 @@
         "DOID": 0.0,
         "BYAN": 0.0,
         "MBMA": 0.0,
-        "INCO": 1.5,
-        "ANTM": 1.5,
-        "MDKA": 1.5,
-        "BRMS": 1.5,
-        "NCKL": 1.5,
-        "TINS": 1.5,
-        "AMMN": 1.5,
-        "AALI": 1.5,
-        "TAPG": 1.5,
-        "LSIP": 1.5,
-        "DSNG": 1.5,
-        "SIMP": 1.5,
-        "BWPT": 1.5,
+        "INCO": 0.0,
+        "ANTM": 0.0,
+        "MDKA": 0.0,
+        "BRMS": 0.0,
+        "NCKL": 0.0,
+        "TINS": 0.0,
+        "AMMN": 0.0,
+        "AALI": 0.0,
+        "TAPG": 0.0,
+        "LSIP": 0.0,
+        "DSNG": 0.0,
+        "SIMP": 0.0,
+        "BWPT": 0.0,
         "PSAB": 0.0,
         "ARCI": 0.0,
-        "MEDC": -1.5,
-        "ELSA": -1.5,
-        "AKRA": -1.5,
-        "PGAS": -1.5,
-        "ENRG": -1.5
+        "MEDC": 0.0,
+        "ELSA": 0.0,
+        "AKRA": 0.0,
+        "PGAS": 0.0,
+        "ENRG": 0.0
       },
       "summary_badges": [
-        "\u2796 Batubara (Coal Proxy): -0.2% (Neutral)",
-        "\ud83d\udfe2 Nikel & Tembaga (Metals): +1.4% (Positive Momentum)",
-        "\ud83d\udfe2 Minyak Nabati / CPO (CBOT Soyoil): +1.5% (Positive Momentum)",
+        "\u2796 Batubara (Coal Proxy): +0.5% (Neutral)",
+        "\u2796 Nikel & Tembaga (Metals): +0.8% (Neutral)",
+        "\u2796 Minyak Nabati / CPO (CBOT Soyoil): +0.2% (Neutral)",
         "\u2796 Emas Dunia (COMEX Gold): +0.8% (Neutral)",
-        "\u26a0\ufe0f Minyak Mentah (WTI / Brent): -1.8% (Mild Correction Drag)"
+        "\u2796 Minyak Mentah (WTI / Brent): -0.1% (Neutral)"
       ]
     }
   },
