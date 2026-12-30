@@ -162,10 +162,31 @@ def _load_snapshot(path: Path) -> tuple[dict | None, float | None]:
 
 
 def _load_snapshot_with_fallback() -> tuple[dict | None, float | None]:
-    """Snapshot terbaru; bila hilang/rusak pakai snapshot sebelumnya."""
-    data, age = _load_snapshot(CACHE_FILE)
-    if data is not None:
-        return data, age
+    """Snapshot terbaru: utamakan Supabase bila dikonfigurasi, fallback ke file lokal."""
+    local_data, local_age = _load_snapshot(CACHE_FILE)
+
+    try:
+        from src.database import supabase_client
+        if supabase_client.is_configured():
+            sb_data = supabase_client.fetch_snapshot("latest")
+            if isinstance(sb_data, dict):
+                sb_gen = str(sb_data.get("generated_at") or sb_data.get("timestamp") or "")
+                local_gen = str((local_data or {}).get("generated_at") or (local_data or {}).get("timestamp") or "")
+                if local_data is None or sb_gen >= local_gen:
+                    age_seconds = None
+                    if sb_data.get("generated_at"):
+                        try:
+                            from datetime import datetime
+                            dt = datetime.fromisoformat(str(sb_data["generated_at"]))
+                            age_seconds = max(0.0, (datetime.now(dt.tzinfo) - dt).total_seconds())
+                        except Exception:
+                            age_seconds = None
+                    return sb_data, age_seconds
+    except Exception as exc:
+        print(f"[PREDICT WARNING] Fallback ke cache lokal (Supabase error: {exc})")
+
+    if local_data is not None:
+        return local_data, local_age
 
     data, age = _load_snapshot(CACHE_PREV_FILE)
     if data is not None:

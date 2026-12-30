@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import sqlite3
 import sys
@@ -42,6 +43,17 @@ SIGNAL_COLUMNS = (
 )
 
 
+def _sanitize_json(obj: object) -> object:
+    """Ubah NaN/Infinity menjadi None agar valid JSON bagi PostgREST."""
+    if isinstance(obj, float):
+        return obj if math.isfinite(obj) else None
+    if isinstance(obj, dict):
+        return {k: _sanitize_json(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_sanitize_json(v) for v in obj]
+    return obj
+
+
 def _postgrest_request(
     base_url: str,
     service_key: str,
@@ -51,7 +63,8 @@ def _postgrest_request(
     prefer: str = "return=minimal",
 ) -> None:
     url = f"{base_url.rstrip('/')}/rest/v1/{path.lstrip('/')}"
-    body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    clean_payload = _sanitize_json(payload)
+    body = json.dumps(clean_payload, ensure_ascii=False, allow_nan=False).encode("utf-8")
     req = request.Request(
         url=url,
         data=body,
@@ -71,7 +84,7 @@ def _postgrest_request(
         raise RuntimeError(f"Supabase HTTP {exc.code} pada {path}: {detail}") from exc
 
 
-def _load_local_signals() -> list[dict]:
+def _load_local_signals(scan_only: bool = False) -> list[dict]:
     db_path = DATA_DIR / "signals_audit.db"
     if db_path.exists():
         conn = sqlite3.connect(str(db_path))
@@ -80,7 +93,8 @@ def _load_local_signals() -> list[dict]:
             cur = conn.execute("PRAGMA table_info(signals)")
             available = {row[1] for row in cur.fetchall()}
             cols = [c for c in SIGNAL_COLUMNS if c in available]
-            rows = conn.execute(f"SELECT {', '.join(cols)} FROM signals ORDER BY id ASC").fetchall()
+            where = " WHERE source = 'scan'" if scan_only and "source" in available else ""
+            rows = conn.execute(f"SELECT {', '.join(cols)} FROM signals{where} ORDER BY id ASC").fetchall()
             records = []
             for r in rows:
                 item = {c: r[c] for c in cols}
@@ -98,7 +112,7 @@ def _load_local_signals() -> list[dict]:
     if snapshot_path.exists():
         raw = json.loads(snapshot_path.read_text(encoding="utf-8"))
         if isinstance(raw, list):
-            return [
+            items = [
                 {
                     **{c: r.get(c) for c in SIGNAL_COLUMNS},
                     "ticker": str(r.get("ticker") or "").replace(".JK", ""),
@@ -109,6 +123,9 @@ def _load_local_signals() -> list[dict]:
                 }
                 for r in raw
             ]
+            if scan_only:
+                items = [x for x in items if x["source"] == "scan"]
+            return items
     return []
 
 
@@ -132,6 +149,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Migrasi data lokal AKSA ke Supabase")
     parser.add_argument("--skip-signals", action="store_true")
     parser.add_argument("--skip-snapshots", action="store_true")
+    parser.add_argument("--scan-only", action="store_true", help="Upload hanya baris source='scan' (aman untuk cron harian)")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--batch-size", type=int, default=100)
     args = parser.parse_args()
@@ -144,7 +162,7 @@ def main() -> int:
         return 1
 
     if not args.skip_signals:
-        signals = _load_local_signals()
+        signals = _load_local_signals(scan_only=args.scan_only)
         print(f"[signals] Siap upload {len(signals)} baris.")
         if not args.dry_run and signals:
             for i in range(0, len(signals), args.batch_size):

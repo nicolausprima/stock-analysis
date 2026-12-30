@@ -119,31 +119,49 @@ def init_db():
             cursor.execute("ALTER TABLE signals ADD COLUMN score_kind TEXT DEFAULT 'model'")
         conn.commit()
 
-        # Auto-seed dari data/audit_seed_snapshot.json bila DB kosong (misal di deploy baru)
+        # Auto-seed bila DB lokal kosong (misal deploy baru di Render):
+        # 1) Coba hydrasi dari Supabase bila SUPABASE_URL + key dikonfigurasi
+        # 2) Fallback ke data/audit_seed_snapshot.json
         cursor.execute("SELECT COUNT(*) FROM signals")
         if cursor.fetchone()[0] == 0:
-            snapshot_path = PROJECT_ROOT / "data" / "audit_seed_snapshot.json"
-            if snapshot_path.exists():
-                try:
-                    import json
-                    with open(snapshot_path, "r", encoding="utf-8") as f:
-                        records = json.load(f)
-                    if isinstance(records, list) and records:
-                        cols_to_insert = [
-                            "ticker", "entry_price", "target_price", "stop_loss",
-                            "probability", "status", "created_at", "updated_at",
-                            "realized_return", "probability_raw", "is_high_conviction",
-                            "source", "exit_price", "score_kind"
-                        ]
-                        cols_str = ", ".join(cols_to_insert)
-                        placeholders = ", ".join(["?"] * len(cols_to_insert))
-                        sql = f"INSERT INTO signals ({cols_str}) VALUES ({placeholders})"
-                        batch = [[r.get(c) for c in cols_to_insert] for r in records]
+            cols_to_insert = [
+                "ticker", "entry_price", "target_price", "stop_loss",
+                "probability", "status", "created_at", "updated_at",
+                "realized_return", "probability_raw", "is_high_conviction",
+                "source", "exit_price", "score_kind"
+            ]
+            cols_str = ", ".join(cols_to_insert)
+            placeholders = ", ".join(["?"] * len(cols_to_insert))
+            sql = f"INSERT INTO signals ({cols_str}) VALUES ({placeholders})"
+
+            hydrated = False
+            try:
+                from src.database import supabase_client
+                if supabase_client.is_configured():
+                    sb_rows = supabase_client.fetch_signals()
+                    if sb_rows:
+                        batch = [[r.get(c) for c in cols_to_insert] for r in sb_rows]
                         cursor.executemany(sql, batch)
                         conn.commit()
-                        print(f"[AUDIT] Berhasil auto-seed {len(batch)} sinyal dari snapshot.")
-                except Exception as exc:
-                    print(f"[AUDIT WARNING] Gagal auto-seed snapshot: {exc}")
+                        hydrated = True
+                        print(f"[AUDIT] Berhasil hydrasi {len(batch)} sinyal dari Supabase.")
+            except Exception as exc:
+                print(f"[AUDIT WARNING] Gagal hydrasi dari Supabase: {exc}")
+
+            if not hydrated:
+                snapshot_path = PROJECT_ROOT / "data" / "audit_seed_snapshot.json"
+                if snapshot_path.exists():
+                    try:
+                        import json
+                        with open(snapshot_path, "r", encoding="utf-8") as f:
+                            records = json.load(f)
+                        if isinstance(records, list) and records:
+                            batch = [[r.get(c) for c in cols_to_insert] for r in records]
+                            cursor.executemany(sql, batch)
+                            conn.commit()
+                            print(f"[AUDIT] Berhasil auto-seed {len(batch)} sinyal dari snapshot.")
+                    except Exception as exc:
+                        print(f"[AUDIT WARNING] Gagal auto-seed snapshot: {exc}")
 
 # Database initialization is handled inside request handlers via init_db()
 
@@ -159,6 +177,7 @@ def save_signals_to_db(signals: list[dict]):
     init_db()
     today_str = get_wib_now().strftime("%Y-%m-%d")
 
+    new_sb_records = []
     with _db_lock, db_session() as conn:
         cursor = conn.cursor()
         for s in signals:
@@ -179,11 +198,36 @@ def save_signals_to_db(signals: list[dict]):
                     raw_prob = s["probability"]
                 hc = s.get("is_high_conviction")
                 hc_int = 1 if hc is None else (1 if hc else 0)
+                now_iso = get_wib_now().isoformat(timespec="seconds")
                 cursor.execute("""
                     INSERT INTO signals (ticker, entry_price, target_price, stop_loss, probability, probability_raw, is_high_conviction, source, status, score_kind, created_at, updated_at)
                     VALUES (?, ?, ?, ?, ?, ?, ?, 'scan', 'PENDING', 'model', datetime('now', 'localtime'), datetime('now', 'localtime'))
                 """, (clean_ticker, s["close_price"], s["target_price"], s["stop_loss"], s["probability"], raw_prob, hc_int))
+                new_sb_records.append({
+                    "ticker": clean_ticker,
+                    "entry_price": s["close_price"],
+                    "target_price": s["target_price"],
+                    "stop_loss": s["stop_loss"],
+                    "exit_price": None,
+                    "probability": s["probability"],
+                    "probability_raw": raw_prob,
+                    "is_high_conviction": hc_int,
+                    "source": "scan",
+                    "status": "PENDING",
+                    "realized_return": None,
+                    "score_kind": "model",
+                    "created_at": now_iso,
+                    "updated_at": now_iso,
+                })
         conn.commit()
+
+    if new_sb_records:
+        try:
+            from src.database import supabase_client
+            if supabase_client.is_configured():
+                supabase_client.insert_signals_ignore_duplicates(new_sb_records)
+        except Exception as exc:
+            print(f"[AUDIT WARNING] Gagal sync scan ke Supabase: {exc}")
 
 @router.get("/audit/track-record")
 def get_track_record(limit: int = 2000, offset: int = 0):

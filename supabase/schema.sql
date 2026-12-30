@@ -90,5 +90,11 @@ CREATE POLICY "Allow public read snapshots"
     TO anon, authenticated
     USING (true);
 
+-- 5. Explicit table & sequence grants (dibutuhkan pada sebagian project Supabase baru)
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT SELECT ON public.signals, public.recommendation_snapshots TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.signals, public.recommendation_snapshots TO service_role;
+GRANT USAGE, SELECT ON SEQUENCE public.signals_id_seq TO service_role;
+
 -- Catatan: role `service_role` secara default bypass RLS, jadi backend
 -- & GitHub Actions yang memakai SUPABASE_SERVICE_ROLE_KEY bisa write penuh.

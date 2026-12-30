@@ -105,6 +105,18 @@ jobs:
         run: |
           for i in 1 2 3; do python -c "from src.scheduler.daily_scheduler import run_daily_after_market_job; run_daily_after_market_job()" && break || { echo "retry $i gagal, tunggu 30s"; sleep 30; }; done
 
+      - name: Sync snapshot & scan signals to Supabase
+        if: env.JOB_TYPE == 'afternoon'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            python scripts/migrate_to_supabase.py --scan-only
+          else
+            echo "::warning::SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY belum diset, lewati sync Supabase."
+          fi
+
       # DB audit biner TIDAK lagi di-commit: commit SQLite tiap hari memicu
       # konflik LFS/merge dan kehilangan baris bila WAL tidak ikut
       # (audit 2026-10-30, C-03/C-09). DB disimpan sebagai artifact.
