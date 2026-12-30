@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-design-system="supabase">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AKSA | Quantitative Stock Intelligence: Screener Terminal</title>
     <meta name="description" content="AKSA: Autonomous Quantitative Screener untuk 700+ Saham BEI / IDX">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M15.2 3.5L3 28H13V20.5L10.5 20.5L15.2 11.5V3.5Z' fill='%23111111'/><path d='M16.8 3.5V11.5L21.5 20.5L19 20.5V28H29L16.8 3.5Z' fill='%230051C3'/></svg>">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M15.2 3.5L3 28H13V20.5L10.5 20.5L15.2 11.5V3.5Z' fill='%2318181B'/><path d='M16.8 3.5V11.5L21.5 20.5L19 20.5V28H29L16.8 3.5Z' fill='%233ECF8E'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     <script defer src="js/lightweight-charts.js"></script>
     <!-- Tanpa ?v= manual: versi aset tidak bisa lagi tidak sinkron antar file.
          Cache-Control + ETag dari backend yang menangani invalidasi (C-04/C-05). -->
@@ -43,7 +43,7 @@
 <body class="no-js">
 <script>document.body.classList.remove('no-js');</script>
 <noscript>
-    <div role="alert" style="max-width: 720px; margin: 16px auto 0; padding: 12px 18px; background-color: rgba(229, 193, 88, 0.1); border: 1px solid #E5C158; border-radius: 6px; font-family: 'Montserrat', sans-serif; font-size: 13.5px; line-height: 1.6; color: #404040;">
+    <div role="alert" style="max-width: 720px; margin: 16px auto 0; padding: 12px 18px; background-color: rgba(229, 193, 88, 0.1); border: 1px solid #E5C158; border-radius: 6px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 13.5px; line-height: 1.6; color: #404040;">
         <strong>JavaScript dinonaktifkan.</strong> AKSA membutuhkan JavaScript untuk scan market, chart interaktif, dan analisis multi-agent. Konten statis tetap dapat dibaca, namun fitur terminal tidak akan berfungsi.
     </div>
 </noscript>
@@ -55,11 +55,11 @@
             <svg class="aksa-logo-mark" viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <defs>
                     <linearGradient id="aksaCobaltGradDash" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#0066FF" />
-                        <stop offset="100%" stop-color="#0040B0" />
+                        <stop offset="0%" stop-color="#3ECF8E" />
+                        <stop offset="100%" stop-color="#249361" />
                     </linearGradient>
                 </defs>
-                <path d="M15.2 3.5L3 28H13V20.5L10.5 20.5L15.2 11.5V3.5Z" fill="#111111" />
+                <path d="M15.2 3.5L3 28H13V20.5L10.5 20.5L15.2 11.5V3.5Z" fill="#18181B" />
                 <path d="M16.8 3.5V11.5L21.5 20.5L19 20.5V28H29L16.8 3.5Z" fill="url(#aksaCobaltGradDash)" />
             </svg>
             <span>AKSA<span class="accent">.</span></span>
@@ -115,7 +115,7 @@
                 <div class="hisg-desc-wrap">
                     <p id="ihsg-desc" class="hisg-sub">Pindai pasar untuk melihat grafik</p>
                     <div class="chart-legend" aria-label="Legenda chart IHSG">
-                        <span><span class="lg-swatch" style="background:#0051C3"></span>Harga IHSG (area)</span>
+                        <span><span class="lg-swatch" style="background:#3ECF8E"></span>Harga IHSG (area)</span>
                         <span><span class="lg-swatch" style="background:#C23638"></span>Zona koreksi / tren turun</span>
                     </div>
                 </div>
@@ -309,7 +309,7 @@
                 <span class="panel-note">Aktivitas sinyal historis · Simulasi</span>
             </div>
             <div class="chart-legend" aria-label="Legenda equity curve">
-                <span><span class="lg-swatch" style="background:#0051C3"></span>Equity kumulatif simulasi (%)</span>
+                <span><span class="lg-swatch" style="background:#3ECF8E"></span>Equity kumulatif simulasi (%)</span>
             </div>
             <div id="audit-equity-chart" class="panel-chart sim-watermark" role="img" aria-label="Grafik equity curve simulasi. Nilai kumulatif tersedia pada kartu statistik di atas; bukan hasil nyata."></div>
             <p id="equity-summary" class="legal-microcopy sr-only" aria-live="polite"></p>

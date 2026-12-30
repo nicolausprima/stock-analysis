@@ -1,56 +1,77 @@
 /* ═══════════════════════════════════════════════════════
-   AKSA — Helin Design System (synced with index.html)
-   Typography: Instrument Serif (Display) + Montserrat (Body & UI) + ui-monospace (Code)
-   Palette: Neutral Gray #404040, Pure White #FFFFFF, Cobalt Blue #0051C3
+   AKSA — Supabase Light Theme (synced with Desain Stock Analysis/theme.css)
+   Typography: Plus Jakarta Sans (Unified Display, Body & UI)
+   Palette: Emerald #3ECF8E, Ink #18181B, Pure White #FFFFFF, Border #E4E4E7
    ═══════════════════════════════════════════════════════ */
 
 :root {
-    /* KANONIK (selaras dengan index.html): page #FFFFFF, kartu #FFFFFF,
-       band inset #FAFAFA. --c-surface di sini = kartu = --c-card di index. */
-    --c-page:          #FFFFFF; /* Page background (pure white, like index) */
-    --c-card:          #FFFFFF; /* Alias kartu (nama di index.html) */
-    --c-charcoal:       #404040; /* Primary text, headlines, and high-emphasis content */
-    --c-deep-charcoal:  #000000; /* Interactive elements and critical emphasis */
-    --c-dark-gray:      #404040; /* Secondary text and standard paragraph copy */
-    --c-medium-gray:    #595959; /* Supporting text, captions, metadata */
-    --c-soft-gray:      #6E6E6E; /* Muted captions — digelapkan dari #8C8C8C demi WCAG AA (4.8:1 di putih) */
+    /* Palette — Supabase light theme */
+    --sb-canvas: #ffffff;
+    --sb-surface: #f8f9fa;
+    --sb-card: #ffffff;
+    --sb-elevated: #f4f4f5;
+    --sb-border: #e4e4e7;
+    --sb-border-strong: #d4d4d8;
+    --sb-ink: #18181b;
+    --sb-ink-strong: #09090b;
+    --sb-ink-muted: #52525b;
+    --sb-ink-soft: #71717a;
+    --sb-emerald: #3ecf8e;
+    --sb-emerald-hover: #34b27b;
+    --sb-emerald-ink: #047857;
+    --sb-emerald-tint: rgba(62, 207, 142, 0.14);
+    --sb-emerald-border: rgba(4, 120, 87, 0.30);
+    --sb-emerald-stroke: #2ea670;
+    --sb-red: #dc2626;
+    --sb-red-tint: rgba(220, 38, 38, 0.08);
 
-    --c-surface:        #FFFFFF; /* Primary surface for cards, containers */
-    --c-bg:             #FAFAFA; /* Inset surfaces (reason boxes, price strips) */
-    --c-border:         #EBEBEB; /* Subtle dividing lines and card borders */
-    --c-border-active:  #0051C3; /* Interactive borders (focused inputs, outline buttons) */
+    /* Semantic roles */
+    --c-page:          #ffffff;
+    --c-card:          #ffffff;
+    --c-charcoal:      #18181b;
+    --c-deep-charcoal: #09090b;
+    --c-dark-gray:     #18181b;
+    --c-medium-gray:   #52525b;
+    --c-soft-gray:     #71717a;
+
+    --c-surface:       #ffffff;
+    --c-bg:            #f8f9fa;
+    --c-border:        #e4e4e7;
+    --c-border-active: #047857;
 
     /* Semantic Colors */
-    --c-blue:           #0051C3; /* Cobalt blue primary action */
-    --c-blue-hover:     #004099;
-    --c-blue-active:    #003073;
-    --c-red:            #C23638; /* Darkened to WCAG AA (5.4:1 on white) — status indicators, alerts, stop loss */
-    --c-red-lt:         #FAF0F1; /* Soft light red background for badges */
-    --c-green:          #146B45; /* Darkened to AA (6.5:1 white-on-green) — positive/buy semantics (dc-pval.green, rsi-fill.green, sig-dot.green, rpill-lbl.green, chip.green, src-scan) */
-    --c-green-real:     #146B45; /* Alias of --c-green */
-    --c-green-lt:       rgba(20, 107, 69, 0.10); /* Soft green background for positive pills */
-    --c-amber:          #E5C158; /* Muted yellow/gold for warning alert states */
-    --c-amber-lt:       rgba(229, 193, 88, 0.1);
+    --c-blue:          #3ecf8e;
+    --c-blue-hover:    #34b27b;
+    --c-blue-active:   #249361;
+    --c-blue-ink:      #047857;
+    --c-red:           #dc2626;
+    --c-red-lt:        rgba(220, 38, 38, 0.08);
+    --c-green:         #047857;
+    --c-green-real:    #047857;
+    --c-green-lt:      rgba(62, 207, 142, 0.14);
+    --c-amber:         #d97706;
+    --c-amber-lt:      rgba(217, 119, 6, 0.10);
 
-    /* Typography Fonts */
-    --font-primary: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-accent: 'Instrument Serif', Georgia, "Times New Roman", serif;
-    --font-ui: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    /* Typography — unified Plus Jakarta Sans */
+    --font-primary: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-accent: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Plus Jakarta Sans', ui-monospace, system-ui, sans-serif;
 
-    /* Depth & Elevation (Helin elevation shadows, same as index) */
+    /* Flat seamless Supabase borders */
     --shadow-ground: none;
-    --shadow-raised: rgba(0, 13, 30, 0.18) 0px 8px 32px -12px;
-    --shadow-floating: rgba(0, 13, 30, 0.22) 0px 12px 40px -16px;
-    --shadow-interactive: rgba(0, 13, 30, 0.35) 0px 20px 60px -40px;
+    --shadow-raised: none;
+    --shadow-floating: none;
+    --shadow-interactive: none;
 
-    /* Radius Tokens */
+    /* Crisp Supabase Radius Tokens */
     --radius-sharp: 6px;
-    --radius-card: 16px;
-    --radius-pill: 9999px;
+    --radius-card: 12px;
+    --radius-pill: 6px;
 
     /* Motion */
     --ease-inout: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 
     /* Spacing Grid (4px base unit) */
     --sp-1: 4px;
@@ -197,7 +218,7 @@ strong {
 }
 
 .logo .accent {
-    color: var(--c-blue);
+    color: var(--sb-emerald-ink);
 }
 
 .last-scan {
@@ -274,7 +295,7 @@ strong {
     font-family: var(--font-accent);
     font-style: italic;
     font-weight: 400;
-    color: var(--c-blue);
+    color: var(--sb-emerald-ink);
 }
 
 /* Index .hero-editorial-body */
@@ -341,7 +362,7 @@ strong {
     min-height: 44px;
     min-width: 44px;
     background-color: var(--c-blue);
-    color: #FFFFFF;
+    color: #0a0a0a;
     padding: 13px 30px;
     border: 0px none;
     border-radius: var(--radius-pill);
@@ -349,7 +370,7 @@ strong {
     font-size: 14.5px;
     font-weight: 600;
     line-height: 1.2;
-    box-shadow: 0 2px 8px rgba(0, 81, 195, 0.25);
+    box-shadow: 0 2px 8px rgba(62, 207, 142, 0.25);
     cursor: pointer;
     transition: background-color 0.2s var(--ease-inout), transform 0.2s var(--ease-inout), box-shadow 0.2s var(--ease-inout);
 }
@@ -357,7 +378,7 @@ strong {
 .btn-scan:hover:not(:disabled) {
     background-color: var(--c-blue-hover);
     transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(0, 81, 195, 0.35);
+    box-shadow: 0 4px 14px rgba(62, 207, 142, 0.35);
 }
 
 .btn-scan:active:not(:disabled) {
@@ -450,7 +471,7 @@ strong {
 
 .chart-tab.active {
     background-color: var(--c-blue);
-    color: #FFFFFF;
+    color: #0a0a0a;
     border-color: var(--c-blue);
 }
 
@@ -520,7 +541,7 @@ strong {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--c-blue);
+    color: var(--sb-emerald-ink);
     margin-bottom: var(--sp-4);
     box-shadow: none;
 }
@@ -642,7 +663,7 @@ strong {
     font-size: 13.5px;
     font-weight: 600;
     letter-spacing: -0.01em;
-    color: var(--c-blue);
+    color: var(--sb-emerald-ink);
     animation: shimmer-text 1.5s ease-in-out infinite;
     white-space: nowrap;
 }
@@ -741,7 +762,7 @@ strong {
     right: 0;
     font-family: var(--font-mono);
     font-size: 11px;
-    color: var(--c-blue);
+    color: var(--sb-emerald-ink);
     line-height: 1;
 }
 
@@ -812,7 +833,7 @@ strong {
 /* Index .sig-badge.buy — solid cobalt pill */
 .badge.bullish, .badge.uptrend {
     background-color: var(--c-blue);
-    color: #FFFFFF;
+    color: #0a0a0a;
     border: 1px solid var(--c-blue);
 }
 
@@ -896,7 +917,7 @@ strong {
 
 .sig-pill.buy {
     background-color: var(--c-blue);
-    color: #FFFFFF;
+    color: #0a0a0a;
     border-color: var(--c-blue);
 }
 
@@ -1008,7 +1029,7 @@ strong {
     font-variant-numeric: tabular-nums;
 }
 
-.td-target { color: var(--c-blue); }
+.td-target { color: var(--sb-emerald-ink); }
 .td-sl     { color: var(--c-red); }
 
 /* RSI Columns */
@@ -1154,7 +1175,7 @@ strong {
 .dc-score {
     font-size: 24px;
     font-weight: 700;
-    color: var(--c-blue);
+    color: var(--sb-emerald-ink);
     text-align: right;
     line-height: 1.2;
 }
@@ -1250,7 +1271,7 @@ strong {
     line-height: 1.5;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--c-blue);
+    color: var(--sb-emerald-ink);
     margin-bottom: var(--sp-1);
 }
 
@@ -1278,7 +1299,7 @@ strong {
 
 .agent-toggle-btn:hover:not(:disabled) {
     background: var(--c-blue);
-    color: #FFFFFF;
+    color: #0a0a0a;
     border-color: var(--c-blue);
 }
 
@@ -1374,7 +1395,7 @@ strong {
 }
 .pill-verdict-buy {
     background: var(--c-blue);
-    color: #FFFFFF;
+    color: #0a0a0a;
 }
 .pill-verdict-watch {
     background: var(--c-soft-gray);
@@ -1416,7 +1437,7 @@ strong {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--c-blue);
+    color: var(--sb-emerald-ink);
     flex-shrink: 0;
     box-shadow: none;
 }
@@ -1469,7 +1490,7 @@ strong {
     line-height: 1.5;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: var(--c-blue);
+    color: var(--sb-emerald-ink);
 }
 
 .rpill-lbl.red   { color: var(--c-red); }
@@ -1816,7 +1837,7 @@ strong {
 
 /* Cobalt-tint text selection */
 ::selection {
-    background: rgba(0, 81, 195, 0.18);
+    background: rgba(62, 207, 142, 0.18);
     color: var(--c-deep-charcoal);
 }
 
@@ -1979,7 +2000,7 @@ strong {
 
 .main-tab-btn.is-active {
     background: var(--c-blue);
-    color: #FFFFFF;
+    color: #0a0a0a;
     border-color: var(--c-blue);
 }
 
@@ -2055,7 +2076,7 @@ strong {
 }
 
 .stat-val--sm { font-size: 26px; }
-.stat-val--pos { color: var(--c-blue); }
+.stat-val--pos { color: var(--sb-emerald-ink); }
 .stat-val--neg { color: var(--c-red); }
 
 .stat-sub {
@@ -2065,7 +2086,7 @@ strong {
     margin-top: 4px;
 }
 
-.stat-sub--pos { color: var(--c-blue); }
+.stat-sub--pos { color: var(--sb-emerald-ink); }
 
 /* Panels (equity chart, summaries) */
 .panel-card {
@@ -2177,7 +2198,7 @@ strong {
     margin-left: 2px;
 }
 
-.td-target .td-pct { color: var(--c-blue); }
+.td-target .td-pct { color: var(--sb-emerald-ink); }
 .td-sl .td-pct { color: var(--c-red); }
 
 .td-month-cell {
@@ -2185,11 +2206,11 @@ strong {
     font-weight: 600;
 }
 
-.td-win  { color: var(--c-blue); font-weight: 600; }
+.td-win  { color: var(--sb-emerald-ink); font-weight: 600; }
 .td-loss { color: var(--c-red); font-weight: 600; }
 
 .td-profit { font-weight: 700; }
-.td-profit.pos { color: var(--c-blue); }
+.td-profit.pos { color: var(--sb-emerald-ink); }
 .td-profit.neg { color: var(--c-red); }
 
 /* Price placeholders */
@@ -2672,8 +2693,8 @@ canvas {
 }
 #session-pill.live,
 #data-freshness.fresh {
-    color: var(--c-blue);
-    border-color: rgba(0, 81, 195, 0.35);
+    color: var(--sb-emerald-ink);
+    border-color: rgba(62, 207, 142, 0.35);
 }
 #data-freshness.stale {
     color: var(--c-red);
@@ -2721,7 +2742,7 @@ summary.dc-summary {
     font-family: var(--font-primary);
     font-size: 13px;
     font-weight: 600;
-    color: var(--c-blue);
+    color: var(--sb-emerald-ink);
     cursor: pointer;
     list-style: none;
     border-radius: var(--radius-sharp);
@@ -2783,14 +2804,14 @@ summary.dc-summary .sig-pill {
 
 .btn-gloss:hover {
     border-color: var(--c-blue);
-    color: var(--c-blue);
+    color: var(--sb-emerald-ink);
 }
 
 /* Badge Quant Styles (Conformal Prediction, PPK/FCA Hazard Guard, Commodity) */
 .badge.conformal {
-    background-color: rgba(0, 81, 195, 0.08);
-    color: var(--c-blue);
-    border: 1px solid rgba(0, 81, 195, 0.25);
+    background-color: rgba(62, 207, 142, 0.14);
+    color: var(--sb-emerald-ink);
+    border: 1px solid rgba(62, 207, 142, 0.25);
 }
 
 .badge.conformal-abstain {
@@ -2855,7 +2876,7 @@ summary.dc-summary .sig-pill {
 }
 .dc-actions .btn-sizing {
     background-color: var(--c-blue);
-    color: #FFFFFF;
+    color: #0a0a0a;
     border: 1px solid var(--c-blue);
 }
 .dc-actions .btn-sizing:hover:not(:disabled) {
@@ -2939,7 +2960,7 @@ details.glossary dd {
 /* Badge sumber data */
 .badge.src-scan {
     background-color: var(--c-blue);
-    color: #FFFFFF;
+    color: #0a0a0a;
     border: 1px solid var(--c-blue);
 }
 .badge.src-seed {
@@ -3051,5 +3072,114 @@ details.glossary dd {
     summary.dc-summary {
         flex-wrap: wrap;
         gap: 6px;
+    }
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   SUPABASE SMOOTH MOTION SYSTEM (added 2026-12-30)
+   ═══════════════════════════════════════════════════════════ */
+
+@keyframes sbFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sbPanelIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body.page-loaded .hero-left {
+    animation: sbFadeUp 0.6s var(--ease-inout) both;
+}
+
+body.page-loaded .hero-right {
+    animation: sbFadeUp 0.7s var(--ease-inout) 0.12s both;
+}
+
+.results:not(.hidden),
+.audit-section:not(.hidden) {
+    animation: sbPanelIn 0.42s var(--ease-inout) both;
+}
+
+.glass-card,
+.stat-card,
+.feat-card,
+.table-card,
+.panel-card,
+.risk-banner {
+    transition:
+        border-color 0.25s ease,
+        transform 0.3s var(--ease-spring);
+}
+
+.feat-card:hover,
+.stat-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--sb-emerald-border);
+}
+
+.stock-table tbody tr {
+    transition: background-color 0.18s ease;
+}
+
+.stock-table tbody tr:hover {
+    background-color: var(--sb-surface);
+}
+
+.btn-scan,
+.btn-ghost,
+.btn-toggle,
+.chart-tab,
+.main-tab-btn {
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s var(--ease-spring);
+}
+
+.btn-scan:hover:not(:disabled) {
+    background-color: var(--sb-emerald-hover);
+    border-color: var(--sb-emerald-stroke);
+    transform: translateY(-1px);
+}
+
+.btn-scan:active:not(:disabled) {
+    transform: translateY(0) scale(0.985);
+}
+
+.btn-scan.btn-ghost:hover:not(:disabled) {
+    background-color: var(--sb-elevated);
+    border-color: var(--sb-border-strong);
+    color: var(--sb-ink-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.page-loaded .hero-left,
+    body.page-loaded .hero-right,
+    .results:not(.hidden),
+    .audit-section:not(.hidden) {
+        animation: none !important;
+    }
+
+    .feat-card:hover,
+    .stat-card:hover,
+    .btn-scan:hover:not(:disabled),
+    .btn-scan:active:not(:disabled) {
+        transform: none !important;
     }
 }

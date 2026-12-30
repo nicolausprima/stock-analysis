@@ -807,7 +807,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 layout: {
                     background: { type: 'solid', color: 'transparent' },
                     textColor: '#595959',
-                    fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+                    fontFamily: 'Plus Jakarta Sans, system-ui, -apple-system, sans-serif'
                 },
                 grid: { vertLines: { visible: false }, horzLines: { color: 'rgba(0, 0, 0, 0.05)' } },
                 rightPriceScale: { borderVisible: false },
@@ -822,8 +822,8 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             const areaSeries = chart.addAreaSeries({
-                lineColor: isUp ? '#0051C3' : '#DE5052',
-                topColor: isUp ? 'rgba(0, 81, 195, 0.15)' : 'rgba(222, 80, 82, 0.15)',
+                lineColor: isUp ? '#3ECF8E' : '#DC2626',
+                topColor: isUp ? 'rgba(62, 207, 142, 0.22)' : 'rgba(220, 38, 38, 0.14)',
                 bottomColor: 'rgba(0,0,0,0)',
                 lineWidth: 2,
             });
@@ -862,10 +862,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Cobalt/rose rules for BUY (index palette), soft gray for WATCH
         const lineColor = isBuy
-            ? (isUp ? '#0051C3' : '#DE5052')
+            ? (isUp ? '#3ECF8E' : '#DC2626')
             : '#8C8C8C';
         const topColor = isBuy
-            ? (isUp ? 'rgba(0, 81, 195, 0.1)' : 'rgba(222, 80, 82, 0.1)')
+            ? (isUp ? 'rgba(62, 207, 142, 0.16)' : 'rgba(220, 38, 38, 0.10)')
             : 'rgba(140, 140, 140, 0.1)';
 
         try {
@@ -875,7 +875,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 height: 80,
                 layout: {
                     background: { type: 'solid', color: 'transparent' },
-                    fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+                    fontFamily: 'Plus Jakarta Sans, system-ui, -apple-system, sans-serif'
                 },
                 grid: { vertLines: { visible: false }, horzLines: { visible: false } },
                 rightPriceScale: { visible: false },
@@ -1463,7 +1463,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 layout: {
                                     background: { type: 'solid', color: 'transparent' },
                                     textColor: '#595959',
-                                    fontFamily: 'Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+                                    fontFamily: 'Plus Jakarta Sans, system-ui, -apple-system, sans-serif'
                                 },
                                 grid: { vertLines: { visible: false }, horzLines: { color: 'rgba(0, 0, 0, 0.05)' } },
                                 rightPriceScale: { borderVisible: false },
@@ -1474,9 +1474,9 @@ document.addEventListener('DOMContentLoaded', () => {
                             });
 
                             const areaSeries = chart.addAreaSeries({
-                                lineColor: '#0051C3',
-                                topColor: 'rgba(0, 81, 195, 0.15)',
-                                bottomColor: 'rgba(0, 81, 195, 0.0)',
+                                lineColor: '#3ECF8E',
+                                topColor: 'rgba(62, 207, 142, 0.22)',
+                                bottomColor: 'rgba(62, 207, 142, 0.0)',
                                 lineWidth: 2,
                             });
 
